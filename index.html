@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aref Shoes | فروشگاه عارف بورتون</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --amazon-orange: #ff9900d5;
+  --amazon-dark-orange: #ca751f;
+  --amazon-blue: #131921;
+  --amazon-light-blue: #232f3e;
+  --amazon-red: #cc0c39;
+  --amazon-green: #007600;
+  --amazon-link: #007185;
+  --amazon-yellow: #ffd814;
+  --amazon-yellow-hover: #f7ca00;
+  --text: #0f1111;
+  --text-light: #565959;
+  --border: #d5d9d9;
+  --bg: #eaeded;
+  --card-bg: #ffffff;
+  --shadow: 0 2px 5px rgba(54, 40, 40, 0.15);
+  --success: #25d366;
+}
+html { scroll-behavior: smooth; overflow-anchor: none; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Vazirmatn', Tahoma, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+/* TOPBAR */
+#topbar { background: var(--amazon-blue); color: white; display: flex; align-items: center; padding: 0 10px; height: 60px; gap: 8px; position: sticky; top: 0; z-index: 1000; }
+.logo-area { display: flex; align-items: center; border: 1px solid transparent; padding: 5px 8px; border-radius: 3px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.logo-area:hover { border-color: white; }
+.logo-text { font-weight: 800; font-size: 1.1rem; color: var(--amazon-orange); letter-spacing: 1px; }
+.logo-sub { font-size: 0.65rem; color: #ccc; }
+.location-btn { display: flex; align-items: center; gap: 4px; border: 1px solid transparent; padding: 5px 6px; border-radius: 3px; cursor: pointer; font-size: 0.78rem; flex-shrink: 0; }
+.location-btn:hover { border-color: white; }
+#searchBar { flex: 1; display: flex; border-radius: 5px; overflow: hidden; min-width: 0; }
+#searchInput { flex: 1; border: none; padding: 8px 12px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.9rem; outline: none; min-width: 0; }
+#searchBtn { background: var(--amazon-orange); border: none; padding: 0 14px; cursor: pointer; font-size: 1.2rem; transition: background 0.15s; }
+#searchBtn:hover { background: var(--amazon-dark-orange); }
+.topbar-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.topbar-btn { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid transparent; padding: 5px 7px; border-radius: 3px; cursor: pointer; color: white; text-decoration: none; white-space: nowrap; }
+.topbar-btn:hover { border-color: white; }
+.topbar-btn .line1 { font-size: 0.7rem; color: #ccc; }
+.topbar-btn .line2 { font-size: 0.85rem; font-weight: 700; }
+.cart-btn { display: flex; align-items: center; gap: 4px; }
+.cart-count { color: var(--amazon-orange); font-weight: 800; font-size: 1.1rem; }
+
+/* CONDITION TABS */
+#conditionTabs { background: var(--amazon-blue); padding: 0 10px 10px; position: sticky; top: 60px; z-index: 999; border-bottom: 3px solid var(--amazon-orange); }
+.condition-tabs-inner { display: flex; background: rgba(255,255,255,0.08); border-radius: 8px; padding: 4px; gap: 4px; }
+.condition-tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 8px; border-radius: 6px; cursor: pointer; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.88rem; font-weight: 700; border: none; transition: all 0.22s; color: #aaa; background: transparent; position: relative; }
+.condition-tab .tab-icon { font-size: 1.4rem; flex-shrink: 0; }
+.condition-tab .tab-label { display: flex; flex-direction: column; align-items: flex-start; }
+.condition-tab .tab-title { font-size: 0.88rem; font-weight: 800; line-height: 1.2; }
+.condition-tab .tab-sub { font-size: 0.63rem; font-weight: 400; color: #888; }
+.condition-tab.active { background: var(--amazon-orange); color: white; box-shadow: 0 2px 10px rgba(255,153,0,0.45); }
+.condition-tab.active .tab-sub { color: rgba(255,255,255,0.8); }
+.condition-tab:not(.active):hover { background: rgba(255,255,255,0.13); color: #eee; }
+.tab-count { position: absolute; top: 5px; left: 7px; background: var(--amazon-red); color: white; font-size: 0.58rem; font-weight: 800; padding: 1px 5px; border-radius: 10px; min-width: 18px; text-align: center; }
+.condition-tab.active .tab-count { background: rgba(0,0,0,0.25); }
+
+/* NAVBAR */
+#navbar { background: var(--amazon-light-blue); display: flex; align-items: center; gap: 2px; padding: 0 10px; height: 38px; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; position: sticky; top: 117px; z-index: 998; }
+#navbar::-webkit-scrollbar { display: none; }
+.nav-item { color: white; padding: 6px 10px; border: 1px solid transparent; border-radius: 3px; cursor: pointer; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; }
+.nav-item:hover { border-color: white; }
+.nav-item.active { border-color: white; }
+
+/* CONDITION BANNER */
+.condition-banner { display: none; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+.condition-banner.show { display: flex; align-items: center; gap: 12px; }
+.banner-new { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-left: 4px solid var(--amazon-green); }
+.banner-used { background: linear-gradient(135deg, #fff8e1, #ffecb3); border-left: 4px solid #f57c00; }
+.banner-icon { font-size: 1.8rem; flex-shrink: 0; }
+.banner-text h4 { font-size: 0.88rem; font-weight: 800; margin-bottom: 2px; }
+.banner-text p { font-size: 0.73rem; color: var(--text-light); line-height: 1.4; }
+.banner-new .banner-text h4 { color: var(--amazon-green); }
+.banner-used .banner-text h4 { color: #e65100; }
+
+/* HERO */
+.hero-banner { width: 100%; height: 200px; background: linear-gradient(135deg, #1a1a2e, #16213e 40%, #0f3460); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(255,153,0,0.15), transparent 60%); }
+.hero-content { text-align: center; color: white; z-index: 1; padding: 0 20px; }
+.hero-content h2 { font-size: 1.3rem; font-weight: 800; color: var(--amazon-orange); margin-bottom: 6px; }
+.hero-content p { font-size: 0.85rem; color: #ccc; }
+.hero-badges { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.hero-badge { background: rgba(255,153,0,0.2); border: 1px solid rgba(255,153,0,0.4); color: var(--amazon-orange); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; }
+
+/* DEALS STRIP */
+.deals-strip { background: white; border-bottom: 3px solid var(--amazon-orange); padding: 8px 12px; display: flex; align-items: center; gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.deals-strip::-webkit-scrollbar { display: none; }
+.deal-label { font-weight: 800; color: var(--amazon-red); font-size: 0.9rem; flex-shrink: 0; }
+.deal-item { display: flex; align-items: center; gap: 6px; flex-shrink: 0; cursor: pointer; padding: 4px 8px; border: 1px solid var(--border); border-radius: 5px; background: #fafafa; }
+.deal-item:hover { border-color: var(--amazon-orange); background: #fff8f0; }
+.deal-item img { width: 36px; height: 36px; object-fit: cover; border-radius: 4px; }
+.deal-item-info .dname { font-size: 0.75rem; color: var(--text); max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.deal-item-info .dprice { font-size: 0.8rem; font-weight: 700; color: var(--amazon-red); }
+
+/* STORY */
+.story-section { background: white; margin-top: 8px; padding: 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.story-section h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+.story-row { display: flex; gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+.story-row::-webkit-scrollbar { display: none; }
+.story-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; flex-shrink: 0; }
+.story-ring { width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.story-ring.seen { background: #ccc; }
+.story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid white; }
+.story-item span { font-size: 0.7rem; color: var(--text); max-width: 70px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* FILTER — NEW with size + color + label */
+.filter-section { background: white; margin-top: 8px; padding: 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.filter-label { font-size: 0.72rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 7px; }
+.filter-row { display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.filter-row::-webkit-scrollbar { display: none; }
+.chip { padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); background: white; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.8rem; cursor: pointer; flex-shrink: 0; transition: all 0.15s; color: var(--text); }
+.chip:hover { border-color: var(--amazon-orange); color: var(--amazon-orange); }
+.chip.active { background: var(--amazon-orange); border-color: var(--amazon-orange); color: white; font-weight: 600; }
+
+/* COLOR DOTS */
+.color-dot { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; flex-shrink: 0; transition: transform 0.15s, box-shadow 0.15s; position: relative; }
+.color-dot:hover { transform: scale(1.18); }
+.color-dot.active { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--amazon-orange); }
+.color-dot-label { font-size: 0.65rem; color: var(--text-light); text-align: center; margin-top: 2px; }
+.color-item { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+
+/* SIZE GUIDE BOTTOM SHEET */
+.sg-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 6000; align-items: flex-end; justify-content: center; }
+.sg-overlay.show { display: flex; }
+.sg-sheet { background: white; border-radius: 20px 20px 0 0; padding: 20px 16px 28px; width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; animation: slideUp 0.25s ease; }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.sg-header h3 { font-size: 1rem; font-weight: 800; }
+.sg-close { font-size: 1.5rem; cursor: pointer; color: var(--text-light); line-height: 1; padding: 2px 6px; }
+.sg-close:hover { color: var(--amazon-red); }
+.measure-tip { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.82rem; color: #2e7d32; line-height: 1.7; }
+.sg-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.sg-table th { background: var(--amazon-light-blue); color: white; padding: 9px 6px; text-align: center; font-size: 0.78rem; }
+.sg-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border); }
+.sg-table tr:nth-child(even) td { background: #f9f9f9; }
+.sg-table tr:hover td { background: #fff8f0; }
+.sg-highlight { background: #fff3e0 !important; font-weight: 700; }
+.sg-tip { background: #fff8f0; border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 0.8rem; color: var(--text-light); }
+
+/* SORT */
+.sort-bar { background: white; padding: 8px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; overflow-x: auto; }
+.sort-bar::-webkit-scrollbar { display: none; }
+.sort-label { font-size: 0.78rem; color: var(--text-light); flex-shrink: 0; }
+.sort-option { font-size: 0.78rem; color: var(--amazon-link); cursor: pointer; padding: 3px 8px; border: 1px solid transparent; border-radius: 3px; flex-shrink: 0; }
+.sort-option:hover { border-color: var(--amazon-link); }
+.sort-option.active { color: var(--text); font-weight: 700; border-color: var(--amazon-orange); }
+
+/* RESULTS */
+.results-header { padding: 8px 12px; font-size: 0.8rem; color: var(--text-light); background: white; border-bottom: 1px solid var(--border); }
+.results-header span { color: var(--amazon-red); font-weight: 700; }
+
+/* GRID */
+#mainGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: var(--bg); }
+.card { background: var(--card-bg); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: box-shadow 0.2s, transform 0.1s; position: relative; border: 1px solid var(--border); }
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.18); transform: translateY(-1px); }
+.card:active { transform: scale(0.98); }
+.card-cond-ribbon { position: absolute; top: 0; left: 0; font-size: 0.6rem; font-weight: 800; padding: 3px 8px; z-index: 3; border-radius: 0 0 6px 0; }
+.ribbon-new { background: var(--amazon-green); color: white; }
+.ribbon-used { background: #e65100; color: white; }
+.card-badge { position: absolute; top: 8px; right: 8px; background: var(--amazon-red); color: white; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; z-index: 2; }
+.card-badge.deal { background: #cc0c39; }
+.card-badge.new { background: var(--amazon-green); }
+.card-badge.hot { background: #ff6b00; }
+.card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+.card-body { padding: 8px 10px 12px; }
+.card-brand { font-size: 0.68rem; color: var(--text-light); margin-bottom: 2px; }
+.card-name { font-size: 0.82rem; color: var(--text); font-weight: 500; margin-bottom: 6px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-stars { color: #e47911; font-size: 0.75rem; margin-bottom: 4px; }
+.card-stars .count { color: var(--amazon-link); font-size: 0.7rem; }
+.card-price-row { display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; }
+.price-main { color: var(--amazon-red); font-size: 1.1rem; font-weight: 700; }
+.price-old { color: var(--text-light); font-size: 0.75rem; text-decoration: line-through; }
+.price-save { color: var(--amazon-green); font-size: 0.7rem; font-weight: 600; }
+.card-delivery { font-size: 0.7rem; color: var(--amazon-green); margin-top: 4px; }
+.card-add-btn { width: 100%; background: var(--amazon-yellow); border: 1px solid #a88734; border-radius: 20px; padding: 6px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.15s; color: var(--text); }
+.card-add-btn:hover { background: var(--amazon-yellow-hover); }
+/* color swatches on card */
+.card-colors { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.card-color-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
+
+/* FULL PAGE */
+.full-page { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 2000; overflow-y: auto; }
+.full-page.open { display: block; }
+
+/* PRODUCT DETAIL */
+.detail-topbar { background: var(--amazon-blue); color: white; display: flex; align-items: center; padding: 10px 14px; gap: 12px; position: sticky; top: 0; z-index: 100; }
+.back-btn { font-size: 1.4rem; cursor: pointer; padding: 4px; }
+.detail-topbar-title { font-size: 0.9rem; font-weight: 600; flex: 1; }
+.detail-img-area { background: white; position: relative; }
+.detail-img-area img { width: 100%; height: 300px; object-fit: cover; display: block; cursor: pointer; }
+.detail-img-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
+.img-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,0.2); }
+.img-dot.active { background: var(--amazon-orange); }
+.detail-body { background: white; margin-top: 6px; padding: 14px; }
+.detail-brand { color: var(--amazon-link); font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+.detail-name { font-size: 1.05rem; font-weight: 500; color: var(--text); line-height: 1.4; }
+.detail-cond-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin: 8px 0; }
+.dcb-new { background: #e8f5e9; color: var(--amazon-green); border: 1px solid #a5d6a7; }
+.dcb-used { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+.detail-stars { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.detail-stars .stars { color: #e47911; }
+.detail-stars .count { color: var(--amazon-link); font-size: 0.82rem; }
+.detail-divider { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+.detail-price-label { color: var(--amazon-red); font-size: 0.8rem; }
+.detail-price-main { font-size: 1.8rem; font-weight: 700; color: var(--amazon-red); }
+.detail-price-old { color: var(--text-light); font-size: 0.85rem; }
+.detail-price-save { color: var(--amazon-green); font-weight: 600; font-size: 0.85rem; }
+.size-section { margin: 12px 0; }
+.size-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.size-label { font-size: 0.85rem; font-weight: 700; }
+.sg-link { font-size: 0.75rem; color: var(--amazon-link); background: none; border: none; cursor: pointer; text-decoration: underline; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+.size-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.size-btn { border: 1px solid var(--border); border-radius: 5px; padding: 8px 4px; text-align: center; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.8rem; cursor: pointer; background: white; transition: all 0.15s; }
+.size-btn:hover { border-color: var(--amazon-orange); }
+.size-btn.selected { border-color: var(--amazon-orange); border-width: 2px; background: #fff8f0; font-weight: 700; }
+.size-btn.unavailable { background: #f4f4f4; color: #999; cursor: not-allowed; text-decoration: line-through; }
+.detail-features { background: white; margin-top: 6px; padding: 14px; }
+.features-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+.feature-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f3f3f3; font-size: 0.82rem; }
+.feature-icon { font-size: 1rem; flex-shrink: 0; }
+.detail-actions { position: sticky; bottom: 0; background: white; border-top: 1px solid var(--border); padding: 12px; }
+.btn-add-cart { width: 100%; background: var(--amazon-yellow); border: 1px solid #a88734; border-radius: 25px; padding: 12px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.15s; color: var(--text); }
+.btn-add-cart:hover { background: var(--amazon-yellow-hover); }
+
+/* REVIEWS */
+.reviews-section { background: white; margin-top: 6px; padding: 14px 14px 20px; }
+.reviews-title-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.reviews-title-bar h4 { font-size: 0.95rem; font-weight: 800; }
+.add-review-btn { background: white; border: 1px solid var(--amazon-orange); color: var(--amazon-orange); border-radius: 20px; padding: 6px 14px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.add-review-btn:hover { background: var(--amazon-orange); color: white; }
+.reviews-summary { display: flex; align-items: center; gap: 16px; padding: 12px 14px; background: #fafafa; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--border); }
+.rating-big-num { font-size: 2.8rem; font-weight: 800; color: var(--amazon-orange); line-height: 1; }
+.rating-stars-big { color: #e47911; font-size: 1.1rem; margin: 2px 0; }
+.rating-count-lbl { font-size: 0.75rem; color: var(--text-light); }
+.review-item { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+.review-item:last-child { border-bottom: none; }
+.review-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.reviewer-name { font-size: 0.85rem; font-weight: 700; }
+.review-date { font-size: 0.72rem; color: var(--text-light); }
+.review-verified { font-size: 0.65rem; background: #e8f5e9; color: var(--amazon-green); padding: 2px 7px; border-radius: 10px; font-weight: 600; margin-right: 6px; }
+.review-stars-row { color: #e47911; font-size: 0.85rem; margin-bottom: 5px; }
+.review-text-body { font-size: 0.83rem; color: var(--text); line-height: 1.65; }
+/* review form */
+.review-form { background: #fafafa; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; display: none; }
+.review-form.open { display: block; }
+.review-form-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 10px; }
+.star-picker { display: flex; gap: 6px; margin-bottom: 10px; }
+.star-picker span { font-size: 1.8rem; cursor: pointer; color: #ddd; transition: color 0.1s; user-select: none; }
+.review-form input, .review-form textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.85rem; outline: none; margin-bottom: 8px; direction: rtl; }
+.review-form input:focus, .review-form textarea:focus { border-color: var(--amazon-orange); }
+.review-form textarea { min-height: 72px; resize: vertical; }
+.submit-review-btn { background: var(--amazon-blue); color: white; border: none; border-radius: 8px; padding: 9px 20px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.submit-review-btn:hover { background: var(--amazon-light-blue); }
+
+/* TRACKING PAGE */
+.tracking-page-header { background: var(--amazon-blue); color: white; display: flex; align-items: center; padding: 10px 14px; gap: 12px; position: sticky; top: 0; z-index: 100; }
+.tracking-inner { max-width: 560px; margin: 0 auto; padding: 20px 14px; }
+.tracking-search-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.tracking-search-card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 14px; color: var(--amazon-blue); }
+.tracking-input-row { display: flex; gap: 8px; }
+.tracking-input-row input { flex: 1; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.9rem; outline: none; direction: rtl; transition: border-color 0.2s; }
+.tracking-input-row input:focus { border-color: var(--amazon-orange); }
+.tracking-input-row button { background: var(--amazon-blue); color: white; border: none; border-radius: 8px; padding: 10px 16px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tracking-result-card { background: white; border-radius: 12px; padding: 20px; box-shadow: var(--shadow); display: none; }
+.tracking-result-card.show { display: block; }
+.tracking-order-info { display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.toi-label { font-size: 0.72rem; color: var(--text-light); margin-bottom: 2px; }
+.toi-value { font-size: 0.88rem; font-weight: 700; }
+/* Timeline */
+.timeline-wrap { position: relative; padding-right: 28px; }
+.timeline-wrap::before { content: ''; position: absolute; right: 13px; top: 14px; bottom: 14px; width: 2px; background: var(--border); }
+.tl-step { display: flex; align-items: flex-start; gap: 14px; padding: 8px 0; position: relative; }
+.tl-dot { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; position: relative; z-index: 1; margin-right: -28px; }
+.tl-dot.done { background: var(--amazon-green); color: white; }
+.tl-dot.active { background: var(--amazon-orange); color: white; box-shadow: 0 0 0 4px rgba(255,153,0,0.2); }
+.tl-dot.pending { background: #eee; color: #aaa; border: 2px solid var(--border); }
+.tl-content { flex: 1; padding-bottom: 4px; }
+.tl-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; }
+.tl-title.done { color: var(--amazon-green); }
+.tl-title.active { color: var(--amazon-orange); }
+.tl-title.pending { color: #aaa; }
+.tl-sub { font-size: 0.75rem; color: var(--text-light); line-height: 1.4; }
+.tl-time { font-size: 0.7rem; color: var(--text-light); margin-top: 2px; }
+.tracking-contact-tip { background: #e8f5e9; border-radius: 8px; padding: 12px; margin-top: 14px; font-size: 0.8rem; color: #2e7d32; }
+
+/* CART */
+.cart-header-bar { background: var(--amazon-blue); color: white; display: flex; align-items: center; padding: 10px 14px; gap: 12px; position: sticky; top: 0; z-index: 100; }
+.cart-header-bar h2 { font-size: 1rem; font-weight: 700; }
+.cart-count-header { color: var(--amazon-orange); font-size: 0.85rem; }
+.cart-item { background: white; padding: 14px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
+.cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 0.85rem; color: var(--text); font-weight: 500; line-height: 1.4; margin-bottom: 4px; }
+.cart-item-price { font-size: 1rem; font-weight: 700; color: var(--amazon-red); margin-bottom: 6px; }
+.cart-item-delivery { font-size: 0.75rem; color: var(--amazon-green); margin-bottom: 8px; }
+.cart-delete-btn { color: var(--amazon-link); font-size: 0.8rem; cursor: pointer; }
+.cart-delete-btn:hover { text-decoration: underline; color: var(--amazon-red); }
+.cart-checkbox { flex-shrink: 0; margin-top: 4px; }
+input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--amazon-orange); }
+.subtotal-box { background: white; margin: 6px; border-radius: 6px; padding: 14px; border: 1px solid var(--border); }
+.subtotal-row { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.85rem; }
+.subtotal-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+.subtotal-total { font-weight: 700; }
+.cart-checkout-btn { width: 100%; background: var(--amazon-yellow); border: 1px solid #a88734; border-radius: 25px; padding: 12px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 10px; color: var(--text); }
+.cart-checkout-btn:hover { background: var(--amazon-yellow-hover); }
+
+/* CHECKOUT */
+#checkoutPage .checkout-inner { max-width: 500px; margin: 0 auto; padding: 20px; }
+.checkout-form-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px; }
+.checkout-form-card h2 { color: #333; margin-bottom: 20px; font-size: 1.1rem; }
+.checkout-form-card h3 { color: #333; margin-bottom: 14px; font-size: 1rem; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #555; font-size: 0.85rem; }
+.form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; direction: rtl; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--amazon-orange); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.payment-methods { background: #f9f9f9; border-radius: 10px; border: 1px solid #eee; padding: 14px; margin-bottom: 20px; }
+.method-option { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 10px 0; }
+.method-option input[type="radio"] { margin-top: 3px; accent-color: var(--amazon-green); width: 16px; height: 16px; }
+.method-details strong { display: block; color: var(--amazon-green); font-size: 0.9rem; margin-bottom: 3px; }
+.method-details span { font-size: 0.78rem; color: #777; line-height: 1.4; }
+.order-summary-box { background: #fff3e0; padding: 14px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #ffe0b2; }
+.order-summary-box .total-label { font-size: 0.85rem; color: #777; margin-bottom: 4px; }
+.order-summary-box .total-amount { font-size: 1.4rem; font-weight: 800; color: var(--amazon-red); }
+.pay-button { width: 100%; padding: 14px; background: var(--amazon-green); color: white; border: none; border-radius: 10px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.3s; }
+.pay-button:hover { background: #005500; }
+
+/* SETTINGS */
+.settings-section { background: white; margin: 6px; border-radius: 6px; border: 1px solid var(--border); overflow: hidden; }
+.settings-header { background: var(--amazon-light-blue); padding: 10px 14px; font-weight: 700; font-size: 0.9rem; color: white; }
+.settings-item { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.settings-item:last-child { border-bottom: none; }
+.settings-item:hover { background: #f7fafa; }
+.settings-item-left { display: flex; align-items: center; gap: 10px; }
+.settings-item-icon { font-size: 1.1rem; }
+.settings-item-label { font-size: 0.85rem; }
+.settings-arrow { color: var(--text-light); font-size: 0.8rem; }
+
+/* WISHLIST BTN */
+.wish-btn { position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,0.9); border: 1px solid var(--border); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; z-index: 2; transition: all 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+.wish-btn:hover { transform: scale(1.1); }
+.wish-btn.wished { color: var(--amazon-red); }
+
+/* OVERLAY */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; }
+.overlay.show { display: flex; }
+
+/* TOAST */
+#toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: #333; color: white; padding: 10px 20px; border-radius: 25px; font-size: 0.85rem; opacity: 0; transition: all 0.3s; z-index: 9999; pointer-events: none; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* EMPTY CART */
+.empty-cart { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; gap: 12px; }
+.empty-cart .icon { font-size: 4rem; }
+.empty-cart h3 { font-size: 1rem; }
+.empty-cart p { font-size: 0.85rem; color: var(--text-light); text-align: center; }
+.empty-cart-btn { background: var(--amazon-yellow); border: 1px solid #a88734; border-radius: 25px; padding: 10px 30px; font-family: 'Vazirmatn', Tahoma, sans-serif; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+
+/* FOOTER */
+footer { background: var(--amazon-blue); color: #ddd; margin-top: 10px; }
+.footer-top { background: var(--amazon-light-blue); padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.footer-col h4 { font-size: 0.85rem; font-weight: 700; color: white; margin-bottom: 8px; }
+.footer-col a { display: block; font-size: 0.78rem; color: #aaa; margin-bottom: 4px; cursor: pointer; }
+.footer-col a:hover { color: white; }
+.footer-bottom { padding: 14px; text-align: center; }
+.footer-logo { color: var(--amazon-orange); font-weight: 800; font-size: 1.1rem; margin-bottom: 6px; }
+.footer-bottom p { font-size: 0.75rem; color: #888; margin: 4px 0; }
+.footer-full { grid-column: 1 / -1; background: #fff; border-radius: 8px; padding: 12px; margin-top: 12px; color: var(--text); }
+.faq-section { margin-top: 8px; }
+.faq-item { border-bottom: 1px solid #eee; padding: 8px 0; }
+.faq-question { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 0.88rem; }
+.faq-answer { display: none; padding-top: 8px; color: var(--text-light); font-size: 0.85rem; line-height: 1.6; }
+
+@media(min-width: 480px) { #mainGrid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ========== AUSVERKAUFT / SOLD-OUT ========== */
+.card.soldout { opacity:.84; }
+.card-soldout-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.46); border-radius:8px 8px 0 0; display:flex; align-items:center; justify-content:center; z-index:4; }
+.soldout-stamp { background:#c62828; color:white; font-weight:800; font-size:0.78rem; padding:7px 22px; border-radius:4px; letter-spacing:0.06em; transform:rotate(-12deg); box-shadow:0 3px 12px rgba(0,0,0,0.5); white-space:nowrap; }
+.card.soldout .card-add-btn { background:#e0e0e0 !important; color:#9e9e9e !important; border-color:#bdbdbd !important; cursor:not-allowed !important; box-shadow:none !important; }
+.detail-soldout-bar { background:#ffebee; border:1px solid #ef9a9a; border-radius:10px; padding:12px 14px; margin:0 16px 12px; display:flex; align-items:center; gap:10px; font-size:0.85rem; color:#c62828; font-weight:700; }
+
+/* ========== NACHBESTELLUNG ========== */
+#nbBox { margin:0 16px 12px; }
+.nb-box { background:linear-gradient(135deg,#fff3e0,#fff8f0); border:1.5px solid #ffcc80; border-radius:14px; padding:18px 16px; }
+.nb-box-title { font-weight:800; font-size:0.95rem; color:#e65100; margin-bottom:4px; }
+.nb-box-sub { font-size:0.8rem; color:var(--text-light); margin-bottom:14px; line-height:1.6; }
+.nb-input { width:100%; padding:10px 12px; border:1.5px solid #ffcc80; border-radius:9px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.88rem; outline:none; margin-bottom:10px; background:white; transition:border-color 0.2s; }
+.nb-input:focus { border-color:#e65100; }
+.nb-submit-btn { width:100%; background:linear-gradient(135deg,#e65100,#bf360c); color:white; border:none; border-radius:10px; padding:12px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.9rem; font-weight:700; cursor:pointer; transition:opacity 0.15s; }
+.nb-submit-btn:hover { opacity:.88; }
+.nb-submit-btn:disabled { opacity:.5; cursor:not-allowed; }
+.nb-success { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:10px; padding:18px; text-align:center; display:none; }
+.nb-success-icon { font-size:2.2rem; margin-bottom:8px; }
+.nb-success-text { font-size:0.85rem; color:#2e7d32; font-weight:600; line-height:1.6; }
+
+/* ========== ADMIN PANEL ========== */
+.admin-wrap { background:linear-gradient(160deg,#1a1a2e,#0f3460); border-radius:12px; margin:8px; padding:18px; }
+.admin-wrap-title { color:var(--amazon-orange); font-weight:800; font-size:0.92rem; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.admin-lock-area { display:flex; flex-direction:column; align-items:center; gap:12px; padding:6px 0; }
+.admin-lock-area p { color:rgba(255,255,255,0.55); font-size:0.8rem; text-align:center; }
+.admin-pin-input { width:140px; padding:10px; border:2px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:white; border-radius:10px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:1.2rem; text-align:center; letter-spacing:6px; outline:none; }
+.admin-pin-input:focus { border-color:var(--amazon-orange); }
+.admin-login-btn { background:var(--amazon-orange); color:var(--amazon-blue); border:none; border-radius:8px; padding:9px 28px; font-family:'Vazirmatn',Tahoma,sans-serif; font-weight:800; font-size:0.88rem; cursor:pointer; }
+.admin-content { display:none; }
+.admin-toggle-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.1); }
+.admin-toggle-label { color:white; font-size:0.85rem; font-weight:600; }
+.admin-toggle-sub { color:rgba(255,255,255,0.5); font-size:0.72rem; margin-top:3px; }
+.toggle-switch { position:relative; width:48px; height:26px; flex-shrink:0; }
+.toggle-switch input { opacity:0; width:0; height:0; }
+.toggle-slider { position:absolute; inset:0; background:#444; border-radius:13px; cursor:pointer; transition:.3s; }
+.toggle-slider::before { content:''; position:absolute; width:20px; height:20px; left:3px; bottom:3px; background:white; border-radius:50%; transition:.3s; }
+.toggle-switch input:checked + .toggle-slider { background:var(--amazon-orange); }
+.toggle-switch input:checked + .toggle-slider::before { transform:translateX(22px); }
+.admin-waitlist-btn { width:100%; margin-top:12px; background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:10px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.82rem; cursor:pointer; transition:background 0.15s; }
+.admin-waitlist-btn:hover { background:rgba(255,255,255,0.22); }
+.admin-waitlist-box { background:white; border-radius:10px; margin-top:10px; overflow:hidden; max-height:300px; overflow-y:auto; display:none; }
+.admin-waitlist-box.show { display:block; }
+.awl-row { display:grid; grid-template-columns:1.2fr 1.5fr 2fr 1fr; gap:4px; padding:8px 10px; border-bottom:1px solid var(--border); font-size:0.72rem; align-items:start; }
+.awl-row:last-child { border-bottom:none; }
+.awl-header { background:var(--amazon-blue); color:white; font-weight:700; font-size:0.68rem; }
+.admin-action-row { display:flex; gap:8px; margin-top:10px; }
+.admin-secondary-btn { flex:1; background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:9px 6px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.75rem; cursor:pointer; text-align:center; }
+.admin-secondary-btn:hover { background:rgba(255,255,255,0.15); }
+
+/* ========== 360° VIEWER ========== */
+.view360-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:7000; align-items:flex-end; justify-content:center; }
+.view360-overlay.show { display:flex; }
+.view360-sheet { background:#111; border-radius:20px 20px 0 0; padding:16px 16px 24px; width:100%; max-width:600px; animation:slideUp 0.25s ease; }
+.view360-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.view360-header h3 { font-size:0.95rem; font-weight:800; color:white; }
+.view360-close { color:#aaa; font-size:1.5rem; cursor:pointer; line-height:1; padding:2px 6px; }
+.view360-close:hover { color:white; }
+.view360-stage { position:relative; overflow:hidden; border-radius:14px; background:#1a1a2e; height:260px; display:flex; align-items:center; justify-content:center; cursor:grab; user-select:none; touch-action:none; }
+.view360-stage:active { cursor:grabbing; }
+.view360-stage img { width:100%; height:100%; object-fit:cover; border-radius:14px; will-change:transform; }
+.view360-light { position:absolute; inset:0; border-radius:14px; pointer-events:none; mix-blend-mode:multiply; }
+.view360-hint { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,0.15); backdrop-filter:blur(4px); color:white; padding:4px 14px; border-radius:20px; font-size:0.72rem; letter-spacing:0.05em; transition:opacity 0.5s; white-space:nowrap; }
+.view360-bar-wrap { margin-top:12px; }
+.view360-bar-bg { height:4px; background:#333; border-radius:2px; overflow:hidden; }
+.view360-bar-fill { height:100%; background:linear-gradient(90deg,#ff9900,#ffd700); border-radius:2px; transition:width 0.05s; }
+.view360-angle-lbl { text-align:center; font-size:0.72rem; color:#888; margin-top:6px; }
+.view360-frames-info { text-align:center; font-size:0.7rem; color:#555; margin-top:4px; }
+.btn-360 { background:rgba(255,255,255,0.12); color:white; border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:5px 10px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.75rem; cursor:pointer; white-space:nowrap; transition:background 0.15s; }
+.btn-360:hover { background:rgba(255,255,255,0.22); }
+
+/* ========== SMART SIZE PREDICTOR ========== */
+.size-predictor-box { background:linear-gradient(135deg,#e8f0fe,#f0f7ff); border:1px solid #b3d4f5; border-radius:12px; padding:16px; margin-top:16px; }
+.size-predictor-box h4 { font-size:0.9rem; font-weight:800; color:var(--amazon-blue); margin-bottom:6px; }
+.size-predictor-box p { font-size:0.8rem; color:var(--text-light); margin-bottom:10px; line-height:1.5; }
+.predictor-input-row { display:flex; gap:8px; align-items:center; }
+.predictor-input-row input { flex:1; padding:10px 12px; border:1.5px solid #b3d4f5; border-radius:8px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:1rem; outline:none; direction:ltr; text-align:center; transition:border-color 0.2s; }
+.predictor-input-row input:focus { border-color:var(--amazon-blue); }
+.predictor-btn { background:var(--amazon-blue); color:white; border:none; border-radius:8px; padding:10px 16px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.88rem; font-weight:700; cursor:pointer; white-space:nowrap; transition:background 0.15s; }
+.predictor-btn:hover { background:var(--amazon-light-blue); }
+.predictor-result { margin-top:12px; }
+.predictor-result-card { background:var(--amazon-blue); color:white; border-radius:12px; padding:14px; text-align:center; }
+.predictor-size-num { font-size:2.4rem; font-weight:800; line-height:1; }
+.predictor-size-lbl { font-size:0.78rem; opacity:0.75; margin-bottom:6px; }
+.predictor-avail { font-size:0.78rem; margin-top:6px; padding:4px 12px; border-radius:20px; display:inline-block; }
+.predictor-avail.yes { background:#e8f5e9; color:var(--amazon-green); }
+.predictor-avail.no { background:#ffebee; color:var(--amazon-red); }
+
+/* ========== AR MODAL ========== */
+#arModal { background:#000; z-index:5000; }
+.ar-topbar { background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); color:white; display:flex; align-items:center; padding:12px 14px; gap:12px; position:sticky; top:0; z-index:10; border-bottom:1px solid rgba(255,255,255,0.1); }
+.ar-badge { font-size:0.65rem; background:rgba(255,165,0,0.3); border:1px solid rgba(255,165,0,0.5); color:#ffaa00; padding:2px 8px; border-radius:10px; font-weight:600; }
+.ar-viewport { position:relative; width:100%; height:calc(100dvh - 52px); overflow:hidden; background:#0a0a0a; }
+#arVideo { width:100%; height:100%; object-fit:cover; display:block; }
+.ar-shoe-wrap { position:absolute; bottom:110px; left:50%; transform:translateX(-50%); pointer-events:none; transition:all 0.15s; }
+.ar-shoe-wrap img { width:100%; display:block; filter:drop-shadow(0 12px 24px rgba(0,0,0,0.6)); }
+.ar-guide-ring { position:absolute; bottom:90px; left:50%; transform:translateX(-50%); width:220px; height:80px; border:2px dashed rgba(255,255,255,0.3); border-radius:50%; pointer-events:none; animation:pulse-ring 2s ease-in-out infinite; }
+@keyframes pulse-ring { 0%,100%{opacity:0.3} 50%{opacity:0.7} }
+.ar-hint-text { position:absolute; top:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); color:white; padding:8px 16px; border-radius:20px; font-size:0.78rem; white-space:nowrap; }
+.ar-no-cam { position:absolute; inset:0; background:#111; color:white; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; padding:30px; text-align:center; }
+.ar-no-cam h3 { font-size:1rem; font-weight:800; }
+.ar-no-cam p { font-size:0.85rem; color:#aaa; line-height:1.6; max-width:280px; }
+.ar-cam-btn { background:linear-gradient(135deg,#ff9900,#e65100); color:white; border:none; border-radius:25px; padding:12px 28px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.95rem; font-weight:800; cursor:pointer; }
+.ar-controls { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent,rgba(0,0,0,0.9)); padding:12px 16px 20px; }
+.ar-controls-row { display:flex; justify-content:center; gap:10px; margin-bottom:10px; }
+.ar-ctrl-btn { background:rgba(255,255,255,0.15); backdrop-filter:blur(4px); color:white; border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:8px 16px; font-size:0.85rem; font-family:'Vazirmatn',Tahoma,sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.15s; flex-shrink:0; }
+.ar-ctrl-btn:hover { background:rgba(255,255,255,0.28); }
+.ar-ctrl-btn.primary { background:rgba(255,153,0,0.7); border-color:var(--amazon-orange); font-size:1rem; }
+.ar-ctrl-label { text-align:center; font-size:0.7rem; color:rgba(255,255,255,0.6); }
+.btn-ar { width:100%; background:linear-gradient(135deg,#0f3460,#1a1a2e); color:white; border:none; border-radius:25px; padding:12px; font-family:'Vazirmatn',Tahoma,sans-serif; font-size:0.88rem; font-weight:700; cursor:pointer; margin-top:8px; display:flex; align-items:center; justify-content:center; gap:8px; transition:opacity 0.15s; }
+.btn-ar:hover { opacity:0.88; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="logo-area" onclick="goHome()">
+    <div>
+      <div class="logo-text">AREF</div>
+      <div class="logo-sub">SHOES</div>
+    </div>
+  </div>
+  <div class="location-btn">
+    <span>📍</span>
+    <div>
+      <div style="font-size:0.65rem;color:#ccc">ارسال به</div>
+      <div style="font-size:0.8rem;font-weight:700">اروپا</div>
+    </div>
+  </div>
+  <div id="searchBar">
+    <input id="searchInput" type="text" placeholder="جستجو در فروشگاه عارف..." oninput="liveSearch()">
+    <button id="searchBtn">🔍</button>
+  </div>
+  <div class="topbar-actions">
+    <div class="topbar-btn" onclick="openPanel('trackingPage')" title="پیگیری سفارش">
+      <span class="line1">پیگیری</span>
+      <span class="line2">📦 سفارش</span>
+    </div>
+    <div class="topbar-btn" onclick="openPanel('settingsPage')">
+      <span class="line1">حساب</span>
+      <span class="line2">⚙️ من</span>
+    </div>
+    <div class="topbar-btn cart-btn" onclick="openPanel('cartPage')">
+      <span>🛍️</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONDITION TABS -->
+<div id="conditionTabs">
+  <div class="condition-tabs-inner">
+    <button class="condition-tab active" id="tabNew" onclick="switchCondition('new')">
+      <span class="tab-icon">✨</span>
+      <div class="tab-label">
+        <span class="tab-title">کالای نو/اکبند</span>
+        <span class="tab-sub">Neuware</span>
+      </div>
+      <span class="tab-count" id="countNew">—</span>
+    </button>
+    <button class="condition-tab" id="tabUsed" onclick="switchCondition('used')">
+      <span class="tab-icon">♻️</span>
+      <div class="tab-label">
+        <span class="tab-title">استوک/تاناکرا</span>
+        <span class="tab-sub">Gebrauchtware</span>
+      </div>
+      <span class="tab-count" id="countUsed">—</span>
+    </button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div id="navbar">
+  <div class="nav-item active" onclick="navFilter('all', this)">همه برندها</div>
+  <div class="nav-item" onclick="navFilter('نایک', this)">Nike</div>
+  <div class="nav-item" onclick="navFilter('آدیداس', this)">Adidas</div>
+  <div class="nav-item" onclick="navFilter('پوما', this)">Puma</div>
+  <div class="nav-item" onclick="navFilter('ریباک', this)">Reebok</div>
+  <div class="nav-item" onclick="navFilter('اورجینال', this)">اورجینال ۱۰۰٪</div>
+  <div class="nav-item" onclick="navFilter('های‌کپی', this)">های‌کپی</div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+  <div id="bannerNew" class="condition-banner banner-new show">
+    <div class="banner-icon">✨</div>
+    <div class="banner-text">
+      <h4>کالای نو/اکبند — Neuware</h4>
+      <p>محصولات کاملاً نو، با جعبه اصلی و ضمانت کامل برند</p>
+    </div>
+  </div>
+  <div id="bannerUsed" class="condition-banner banner-used">
+    <div class="banner-icon">♻️</div>
+    <div class="banner-text">
+      <h4>استوک/تاناکرا — Gebrauchtware</h4>
+      <p>کفش‌های استوک در حالت بسیار خوب — کیفیت تأیید شده</p>
+    </div>
+  </div>
+
+  <div class="hero-banner">
+    <div class="hero-content">
+      <h2>🎯 فروشگاه عارف بورتون</h2>
+      <p>ارسال مستقیم از مشهد به سراسر ایران و کشورهای منطقه</p>
+      <div class="hero-badges">
+        <span class="hero-badge">✅ ضمانت اصالت</span>
+        <span class="hero-badge">🚀 ارسال سریع</span>
+        <span class="hero-badge">💬 پشتیبانی ۲۴/۷</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="deals-strip">
+    <div class="deal-label">🔥 پیشنهاد ویژه</div>
+    <div id="dealsRow" style="display:flex;gap:8px;"></div>
+  </div>
+
+  <div class="story-section">
+    <h3>🏷️ مدل‌های جدید</h3>
+    <div class="story-row" id="storyRow"></div>
+  </div>
+
+  <!-- ===== FILTER SECTION — Brand + Size + Color + Size Guide ===== -->
+  <div class="filter-section">
+    <!-- Brand -->
+    <div class="filter-label">برند</div>
+    <div class="filter-row" id="filterRow">
+      <button class="chip active" onclick="filterBrand('all', this)">همه</button>
+      <button class="chip" onclick="filterBrand('نایک', this)">Nike</button>
+      <button class="chip" onclick="filterBrand('آدیداس', this)">Adidas</button>
+      <button class="chip" onclick="filterBrand('پوما', this)">Puma</button>
+      <button class="chip" onclick="filterBrand('ریباک', this)">Reebok</button>
+    </div>
+
+    <!-- Size filter -->
+    <div style="margin-top:12px">
+      <div class="filter-label">سایز</div>
+      <div class="filter-row" id="sizeFilterRow">
+        <button class="chip size-chip" onclick="filterSize(38,this)">۳۸</button>
+        <button class="chip size-chip" onclick="filterSize(39,this)">۳۹</button>
+        <button class="chip size-chip" onclick="filterSize(40,this)">۴۰</button>
+        <button class="chip size-chip" onclick="filterSize(41,this)">۴۱</button>
+        <button class="chip size-chip" onclick="filterSize(42,this)">۴۲</button>
+        <button class="chip size-chip" onclick="filterSize(43,this)">۴۳</button>
+        <button class="chip size-chip" onclick="filterSize(44,this)">۴۴</button>
+        <button class="chip size-chip" onclick="filterSize(45,this)">۴۵</button>
+      </div>
+    </div>
+
+    <!-- Color filter + Size Guide button -->
+    <div style="margin-top:12px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div>
+        <div class="filter-label">رنگ</div>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:4px">
+          <div class="color-item" onclick="filterColor('مشکی',this.querySelector('.color-dot'))">
+            <div class="color-dot" style="background:#1a1a1a"></div>
+            <div class="color-dot-label">مشکی</div>
+          </div>
+          <div class="color-item" onclick="filterColor('سفید',this.querySelector('.color-dot'))">
+            <div class="color-dot" style="background:#f0f0f0;border:1px solid #ccc"></div>
+            <div class="color-dot-label">سفید</div>
+          </div>
+          <div class="color-item" onclick="filterColor('آبی',this.querySelector('.color-dot'))">
+            <div class="color-dot" style="background:#1565c0"></div>
+            <div class="color-dot-label">آبی</div>
+          </div>
+          <div class="color-item" onclick="filterColor('قرمز',this.querySelector('.color-dot'))">
+            <div class="color-dot" style="background:#c62828"></div>
+            <div class="color-dot-label">قرمز</div>
+          </div>
+          <div class="color-item" onclick="filterColor('خاکستری',this.querySelector('.color-dot'))">
+            <div class="color-dot" style="background:#9e9e9e"></div>
+            <div class="color-dot-label">خاکستری</div>
+          </div>
+          <div class="color-item" onclick="filterColor('نارنجی',this.querySelector('.color-dot'))">
+            <div class="color-dot" style="background:#e65100"></div>
+            <div class="color-dot-label">نارنجی</div>
+          </div>
+        </div>
+      </div>
+      <button onclick="openSizeGuide()" style="background:var(--amazon-light-blue);color:white;border:none;padding:9px 16px;border-radius:20px;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">📏 راهنمای سایز</button>
+    </div>
+  </div>
+
+  <div class="sort-bar">
+    <span class="sort-label">مرتب‌سازی:</span>
+    <span class="sort-option active" onclick="sortProducts('default',this)">پیشنهادی</span>
+    <span class="sort-option" onclick="sortProducts('price-asc',this)">ارزان‌ترین</span>
+    <span class="sort-option" onclick="sortProducts('price-desc',this)">گران‌ترین</span>
+    <span class="sort-option" onclick="sortProducts('top-rated',this)">پربازدیدترین</span>
+  </div>
+
+  <div class="results-header">نمایش <span id="resultCount">0</span> محصول</div>
+  <div id="mainGrid"></div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>درباره ما</h4>
+        <a>فروشگاه عارف بورتون</a>
+        <a>ارسال از مشهد</a>
+        <a>ضمانت اصالت</a>
+        <a onclick="openSizeGuide()">راهنمای سایز</a>
+      </div>
+      <div class="footer-col">
+        <h4>خدمات مشتریان</h4>
+        <a>سوالات متداول</a>
+        <a onclick="openWhatsApp()">واتس‌اپ پشتیبانی</a>
+        <a>بازگشت کالا</a>
+        <a onclick="openPanel('trackingPage')">پیگیری سفارش</a>
+      </div>
+      <div class="footer-col">
+        <h4>اعلان‌ها</h4>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="sub_contact" type="text" placeholder="ایمیل یا شماره موبایل" style="flex:1;padding:8px;border-radius:6px;border:1px solid var(--border);">
+          <button onclick="subscribeUser()" style="background:var(--amazon-orange);color:white;padding:8px 10px;border-radius:6px;border:none;cursor:pointer">🔔</button>
+        </div>
+        <div style="margin-top:8px"><button onclick="exportSubscribers()" style="background:#f3f3f3;border:1px solid var(--border);padding:6px 8px;border-radius:6px;cursor:pointer;font-size:0.78rem">🗄️ خروجی مشترکین</button></div>
+      </div>
+      <div class="footer-full">
+        <div class="faq-section">
+          <div class="faq-item">
+            <div id="faq_q_1" class="faq-question" onclick="toggleFAQ(1)">سوال: اندازه مناسب نیست؟ <span>+</span></div>
+            <div id="faq_ans_1" class="faq-answer">ما طی ۴۸ ساعت تعویض انجام می‌دهیم.</div>
+          </div>
+          <div class="faq-item">
+            <div id="faq_q_2" class="faq-question" onclick="toggleFAQ(2)">سوال: زمان تحویل؟ <span>+</span></div>
+            <div id="faq_ans_2" class="faq-answer">اکسپرس در همان روز یا ۲–۳ روز توسط پست.</div>
+          </div>
+          <div class="faq-item">
+            <div id="faq_q_3" class="faq-question" onclick="toggleFAQ(3)">سوال: پرداخت نقدی در درب منزل؟ <span>+</span></div>
+            <div id="faq_ans_3" class="faq-answer">بله، در بخش پرداخت می‌توانید گزینه نقدی را انتخاب کنید.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">AREF SHOES BY BURTON</div>
+      <p>ارسال از مشهد به تمام نقاط ایران و جهان</p>
+      <p style="margin-top:6px;font-size:0.7rem;color:#666">© 2026 طراحی شده برای عارف بورتون</p>
+      <a href="admin.html"
+         style="display:inline-block;margin-top:14px;font-size:0.65rem;color:#444;text-decoration:none;opacity:0.5;transition:opacity 0.2s"
+         onmouseover="this.style.opacity='1'"
+         onmouseout="this.style.opacity='0.5'">
+        🔒 ورود به پنل مدیریت
+      </a>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== PRODUCT DETAIL PAGE ===== -->
+<div id="productPage" class="full-page">
+  <div class="detail-topbar">
+    <div class="back-btn" onclick="closePanel('productPage')">←</div>
+    <div class="detail-topbar-title" id="detailTopTitle">جزئیات محصول</div>
+    <button class="btn-360" onclick="open360()">🔄 ۳۶۰°</button>
+    <div style="font-size:1.2rem;cursor:pointer" onclick="openPanel('cartPage')">🛍️</div>
+  </div>
+  <div class="detail-img-area">
+    <img id="detailImg" src="">
+    <div class="detail-img-dots">
+      <div class="img-dot active"></div><div class="img-dot"></div><div class="img-dot"></div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-brand" id="detailBrand"></div>
+    <div class="detail-name" id="detailName"></div>
+    <div id="detailCondBadge"></div>
+    <div class="detail-stars">
+      <span class="stars">★★★★☆</span>
+      <span class="count" id="detailRating"></span>
+    </div>
+    <hr class="detail-divider">
+    <div>
+      <div class="detail-price-label">قیمت:</div>
+      <div class="detail-price-main" id="detailPrice"></div>
+      <div class="detail-price-old" id="detailOld"></div>
+      <div class="detail-price-save" id="detailSave"></div>
+    </div>
+    <hr class="detail-divider">
+    <!-- رنگ‌های موجود -->
+    <div style="margin-bottom:12px">
+      <div class="size-label" style="margin-bottom:8px">رنگ‌های موجود:</div>
+      <div id="detailColors" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"></div>
+    </div>
+    <hr class="detail-divider">
+    <!-- انتخاب سایز با لینک راهنما -->
+    <div class="size-section">
+      <div class="size-section-header">
+        <div class="size-label">انتخاب سایز:</div>
+        <button class="sg-link" onclick="openSizeGuide()">📏 راهنمای سایز</button>
+      </div>
+      <div class="size-grid" id="sizeGrid"></div>
+    </div>
+    <hr class="detail-divider">
+    <div id="detailStockInfo" style="font-size:0.8rem;color:var(--amazon-green)">✅ موجود در انبار</div>
+    <div id="detailShippingInfo" style="font-size:0.8rem;color:var(--amazon-green);margin-top:4px">🚀 ارسال ۳ تا ۵ روز کاری</div>
+  </div>
+  <div class="detail-features">
+    <div class="features-title">🔖 مشخصات محصول</div>
+    <div id="detailFeatures"></div>
+  </div>
+
+  <!-- ===== REVIEWS SECTION ===== -->
+  <div class="reviews-section">
+    <div class="reviews-title-bar">
+      <h4>💬 نظرات مشتریان</h4>
+      <button class="add-review-btn" onclick="toggleReviewForm()">+ ثبت نظر</button>
+    </div>
+    <div class="reviews-summary" id="reviewsSummary"></div>
+    <div id="reviewsList"></div>
+
+    <!-- Review form -->
+    <div class="review-form" id="reviewForm">
+      <div class="review-form-title">نظر خود را بنویسید</div>
+      <div style="font-size:0.82rem;color:var(--text-light);margin-bottom:6px">امتیاز:</div>
+      <div class="star-picker" id="starPicker">
+        <span onclick="pickStar(1)">★</span>
+        <span onclick="pickStar(2)">★</span>
+        <span onclick="pickStar(3)">★</span>
+        <span onclick="pickStar(4)">★</span>
+        <span onclick="pickStar(5)">★</span>
+      </div>
+      <input type="text" id="reviewName" placeholder="نام شما">
+      <textarea id="reviewText" placeholder="نظر شما درباره این محصول..."></textarea>
+      <button class="submit-review-btn" onclick="submitReview()">✅ ثبت نظر</button>
+    </div>
+  </div>
+
+  <!-- AUSVERKAUFT BAR -->
+  <div id="soldoutBar" class="detail-soldout-bar" style="display:none">
+    <span style="font-size:1.3rem">❌</span>
+    <div>
+      <div>Ausverkauft — ناموجود</div>
+      <div style="font-size:0.72rem;font-weight:400;margin-top:2px;color:#e53935">این محصول موقتاً تمام شده است.</div>
+    </div>
+  </div>
+
+  <!-- NACHBESTELLUNG BOX (فقط Neuware + admin aktiv) -->
+  <div id="nbBox" style="display:none">
+    <div class="nb-box">
+      <div class="nb-box-title">📬 Nachbestellung — اطلاع‌رسانی موجودی</div>
+      <div class="nb-box-sub">
+        این محصول موقتاً تمام شده. نام و تماس خود را وارد کنید تا به محض موجود شدن خبر دهیم.<br>
+        <em style="font-size:0.75rem">Wir benachrichtigen Sie sobald der Artikel wieder verfügbar ist.</em>
+      </div>
+      <div id="nbForm">
+        <input class="nb-input" type="text" id="nbName" placeholder="نام شما / Ihr Name">
+        <input class="nb-input" type="text" id="nbContact" placeholder="ایمیل یا تلفن / E-Mail oder Tel.">
+        <button class="nb-submit-btn" id="nbSubmitBtn" onclick="submitNachbestellung()">
+          📩 ثبت درخواست Nachbestellung
+        </button>
+      </div>
+      <div id="nbSuccess" class="nb-success">
+        <div class="nb-success-icon">✅</div>
+        <div class="nb-success-text">
+          درخواست شما ثبت شد!<br>
+          به محض موجود شدن به شما اطلاع می‌دهیم.<br>
+          <em style="font-size:0.75rem">Ihre Anfrage wurde gespeichert.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-actions">
+    <button class="btn-add-cart" id="btnAddCart" onclick="addToCart()">🛒 افزودن به سبد خرید</button>
+    <button class="btn-ar" onclick="openAR()">👟 امتحان مجازی (AR) <span style="font-size:0.72rem;opacity:0.75;margin-right:4px">پیش‌نمایش</span></button>
+  </div>
+</div>
+
+<!-- ===== TRACKING PAGE ===== -->
+<div id="trackingPage" class="full-page">
+  <div class="tracking-page-header">
+    <div class="back-btn" onclick="closePanel('trackingPage')">←</div>
+    <div class="detail-topbar-title">📦 پیگیری سفارش</div>
+  </div>
+  <div class="tracking-inner">
+    <div class="tracking-search-card">
+      <h3>🔍 کد رهگیری یا شماره سفارش را وارد کنید</h3>
+      <div class="tracking-input-row">
+        <input type="text" id="trackCodeInput" placeholder="مثال: TRK-123456789" oninput="this.value=this.value.toUpperCase()">
+        <button onclick="doTrack()">پیگیری</button>
+      </div>
+      <div style="margin-top:10px;font-size:0.78rem;color:var(--text-light)">
+        💡 کد رهگیری را از پیامک یا ایمیل تأییدیه سفارش پیدا کنید.
+      </div>
+    </div>
+
+    <div class="tracking-result-card" id="trackingResultCard">
+      <!-- filled dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<div id="cartPage" class="full-page">
+  <div class="cart-header-bar">
+    <div class="back-btn" onclick="closePanel('cartPage')">←</div>
+    <h2>سبد خرید</h2>
+    <span class="cart-count-header" id="cartCountHeader"></span>
+  </div>
+  <div id="cartBody"></div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div id="checkoutPage" class="full-page">
+  <div class="detail-topbar">
+    <div class="back-btn" onclick="closeCheckout()">←</div>
+    <div class="detail-topbar-title">تسویه حساب و پرداخت</div>
+  </div>
+  <div class="checkout-inner">
+    <div class="checkout-form-card">
+      <h2>📋 اطلاعات تحویل</h2>
+      <div class="form-group">
+        <label for="co_fullname">نام و نام خانوادگی:</label>
+        <input type="text" id="co_fullname" placeholder="مثلاً: عارف بارکزی">
+      </div>
+      <div class="form-group">
+        <label for="co_phone">شماره موبایل:</label>
+        <input type="tel" id="co_phone" placeholder="+989388437317">
+      </div>
+      <div class="form-group">
+        <label for="co_address">آدرس دقیق پستی:</label>
+        <textarea id="co_address" placeholder="کشور، شهر، خیابان، پلاک، کد پستی..."></textarea>
+      </div>
+    </div>
+    <div class="checkout-form-card">
+      <h3>💳 روش پرداخت</h3>
+      <div class="payment-methods">
+        <label class="method-option">
+          <input type="radio" name="payment_method" value="bank" checked>
+          <div class="method-details">
+            <strong>پرداخت بانکی آنلاین</strong>
+            <span>توسط تمام کارت‌های بانکی اروپایی (Visa, Mastercard, ...)</span>
+          </div>
+        </label>
+      </div>
+      <div class="order-summary-box">
+        <div class="total-label">مبلغ قابل پرداخت</div>
+        <div class="total-amount" id="co_total">0 €</div>
+      </div>
+      <button class="pay-button" onclick="submitPayment()">🔒 انتقال به درگاه امن بانک</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS PAGE -->
+<div id="settingsPage" class="full-page">
+  <div class="detail-topbar">
+    <div class="back-btn" onclick="closePanel('settingsPage')">←</div>
+    <div class="detail-topbar-title">حساب و تنظیمات</div>
+  </div>
+  <div style="background:var(--amazon-light-blue);padding:20px 14px;color:white;text-align:center;">
+    <div style="font-size:3rem">👟</div>
+    <div style="font-weight:800;font-size:1.1rem;color:var(--amazon-orange);margin-top:6px">AREF SHOES</div>
+    <div style="font-size:0.8rem;color:#aaa;margin-top:4px">فروشگاه رسمی عارف بورتون</div>
+  </div>
+  <div class="settings-section" style="margin-top:10px">
+    <div class="settings-header">📞 پشتیبانی</div>
+    <div class="settings-item" onclick="openWhatsApp()">
+      <div class="settings-item-left"><span class="settings-item-icon">💬</span><span class="settings-item-label">واتس‌اپ (مشکلات و نظرات)</span></div>
+      <span class="settings-arrow">+989388437317 ›</span>
+    </div>
+    <div class="settings-item" onclick="openPanel('trackingPage')">
+      <div class="settings-item-left"><span class="settings-item-icon">📦</span><span class="settings-item-label">پیگیری سفارش</span></div>
+      <span class="settings-arrow">›</span>
+    </div>
+    <div class="settings-item">
+      <div class="settings-item-left"><span class="settings-item-icon">🕐</span><span class="settings-item-label">ساعات پاسخ‌دهی</span></div>
+      <span class="settings-arrow">۹ صبح - ۱۰ شب ›</span>
+    </div>
+  </div>
+  <div class="settings-section">
+    <div class="settings-header">ℹ️ درباره فروشگاه</div>
+    <div class="settings-item">
+      <div class="settings-item-left"><span class="settings-item-icon">🏆</span><span class="settings-item-label">سال تأسیس</span></div>
+      <span class="settings-arrow">۲۰۲۴</span>
+    </div>
+    <div class="settings-item">
+      <div class="settings-item-left"><span class="settings-item-icon">📦</span><span class="settings-item-label">روش ارسال</span></div>
+      <span class="settings-arrow">DHL اروپا ›</span>
+    </div>
+    <div class="settings-item">
+      <div class="settings-item-left"><span class="settings-item-icon">⭐</span><span class="settings-item-label">رضایت مشتریان</span></div>
+      <span class="settings-arrow">۹۸٪ ›</span>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div class="admin-wrap" style="margin-top:10px">
+    <div class="admin-wrap-title">🔐 Admin-Panel / پنل مدیریت</div>
+
+    <!-- Lock screen -->
+    <div class="admin-lock-area" id="adminLockArea">
+      <p>رمز مدیریت را وارد کنید<br><em style="font-size:0.72rem">Admin-PIN eingeben</em></p>
+      <input class="admin-pin-input" type="password" id="adminPinInput"
+             placeholder="••••" maxlength="6"
+             onkeydown="if(event.key==='Enter')checkAdminPin()">
+      <button class="admin-login-btn" onclick="checkAdminPin()">ورود / Login</button>
+    </div>
+
+    <!-- Admin controls (after unlock) -->
+    <div class="admin-content" id="adminContent">
+
+      <!-- Nachbestellung toggle -->
+      <div class="admin-toggle-row">
+        <div>
+          <div class="admin-toggle-label">📬 Nachbestellung aktiv</div>
+          <div class="admin-toggle-sub">فقط Neuware — فعال/غیرفعال کردن فرم درخواست</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="nbToggle" onchange="saveNachbestellungSetting()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Waitlist -->
+      <button class="admin-waitlist-btn" onclick="loadAdminWaitlist()">
+        📋 مشاهده لیست Nachbestellung
+      </button>
+      <div id="adminWaitlistBox" class="admin-waitlist-box">
+        <div class="awl-row awl-header">
+          <span>نام</span><span>تماس</span><span>محصول</span><span>تاریخ</span>
+        </div>
+        <div id="adminWaitlistBody"></div>
+      </div>
+
+      <div class="admin-action-row">
+        <button class="admin-secondary-btn" onclick="exportWaitlistCSV()">⬇️ خروجی CSV</button>
+        <button class="admin-secondary-btn" onclick="adminLogout()">🔒 خروج از Admin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SIZE GUIDE BOTTOM SHEET ===== -->
+<div id="sizeGuideOverlay" class="sg-overlay" onclick="closeSizeGuide()">
+  <div class="sg-sheet" onclick="event.stopPropagation()">
+    <div class="sg-header">
+      <h3>📏 راهنمای انتخاب سایز</h3>
+      <span class="sg-close" onclick="closeSizeGuide()">✕</span>
+    </div>
+    <div class="measure-tip">
+      📌 <strong>چطور سایز پا را اندازه بگیریم؟</strong><br>
+      روی یک کاغذ بایستید. با مداد دور پا را رسم کنید. طول از پاشنه تا بلندترین انگشت را اندازه بگیرید (سانتی‌متر). آن عدد را در جدول زیر پیدا کنید.
+    </div>
+    <table class="sg-table">
+      <thead>
+        <tr>
+          <th>EU (اروپا)</th>
+          <th>طول پا (cm)</th>
+          <th>UK</th>
+          <th>US مردانه</th>
+          <th>US زنانه</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>36</td><td>22.5</td><td>3.5</td><td>4</td><td>5.5</td></tr>
+        <tr><td>37</td><td>23.5</td><td>4</td><td>4.5</td><td>6</td></tr>
+        <tr><td>38</td><td>24</td><td>5</td><td>5.5</td><td>7</td></tr>
+        <tr><td>39</td><td>25</td><td>6</td><td>6.5</td><td>8</td></tr>
+        <tr><td>40</td><td>25.5</td><td>6.5</td><td>7</td><td>8.5</td></tr>
+        <tr><td>41</td><td>26</td><td>7</td><td>7.5</td><td>9.5</td></tr>
+        <tr><td>42</td><td>27</td><td>8</td><td>8.5</td><td>10</td></tr>
+        <tr><td>43</td><td>27.5</td><td>9</td><td>9.5</td><td>11</td></tr>
+        <tr><td>44</td><td>28</td><td>9.5</td><td>10</td><td>11.5</td></tr>
+        <tr><td>45</td><td>29</td><td>10.5</td><td>11</td><td>12.5</td></tr>
+      </tbody>
+    </table>
+    <div class="sg-tip">💡 اگر بین دو سایز هستید، سایز <strong>بزرگ‌تر</strong> را انتخاب کنید.</div>
+
+    <!-- SMART SIZE PREDICTOR -->
+    <div class="size-predictor-box">
+      <h4>🤖 پیشنهاد هوشمند سایز</h4>
+      <p>طول پای خود را به سانتی‌متر وارد کنید تا سایز مناسب را پیشنهاد دهیم.</p>
+      <div class="predictor-input-row">
+        <input type="number" id="footLengthInput" min="21" max="32" step="0.5" placeholder="مثال: 26.5" style="flex:1;padding:10px 12px;border:1.5px solid #b3d4f5;border-radius:8px;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:0.9rem;outline:none">
+        <span style="font-size:0.82rem;color:var(--text-light);white-space:nowrap">سانتی‌متر</span>
+        <button class="predictor-btn" onclick="doSizePredict()">پیشنهاد سایز</button>
+      </div>
+      <div class="predictor-result" id="predictorResult" style="display:none">
+        <div class="predictor-result-card">
+          <div style="font-size:0.78rem;color:var(--text-light);margin-bottom:4px">سایز پیشنهادی شما:</div>
+          <div class="predictor-size-num" id="predictorSizeNum">--</div>
+          <div style="font-size:0.75rem;color:var(--text-light);margin-bottom:8px">EU</div>
+          <div class="predictor-avail" id="predictorAvail"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 360° VIEWER OVERLAY ===== -->
+<div id="view360Overlay" class="view360-overlay" onclick="if(event.target===this)close360()">
+  <div class="view360-sheet" onclick="event.stopPropagation()">
+    <div class="view360-header">
+      <h3>🔄 نمایش ۳۶۰° محصول</h3>
+      <span class="view360-close" onclick="close360()">✕</span>
+    </div>
+    <div class="view360-stage" id="view360Stage">
+      <img id="view360Img" src="" alt="">
+      <div class="view360-light" id="view360Light"></div>
+      <div class="view360-hint" id="view360Hint">← بکشید برای چرخش →</div>
+    </div>
+    <div class="view360-bar-wrap">
+      <div class="view360-bar-bg">
+        <div class="view360-bar-fill" id="view360Bar" style="width:50%"></div>
+      </div>
+      <div class="view360-angle-lbl" id="view360AngleLbl">۱۸۰°</div>
+      <div class="view360-frames-info">شبیه‌سازی زاویه دید | برای بهترین تجربه محصول را بچرخانید</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AR TRY-ON MODAL ===== -->
+<div id="arModal" class="full-page" style="display:none;position:fixed;inset:0;z-index:9000;">
+  <div class="ar-topbar">
+    <div class="back-btn" style="color:white" onclick="closeAR()">←</div>
+    <span style="color:white;font-weight:700;font-size:0.95rem">👟 پرو مجازی کفش</span>
+    <span class="ar-badge">AR پیش‌نمایش</span>
+  </div>
+  <div class="ar-viewport">
+    <video id="arVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;display:block"></video>
+    <div class="ar-shoe-wrap" id="arShoeWrap">
+      <img id="arShoeImg" src="" alt="" style="width:200px;opacity:0.92;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));pointer-events:none">
+    </div>
+    <div class="ar-guide-ring" style="width:220px;height:110px;position:absolute;bottom:100px;left:50%;transform:translateX(-50%)"></div>
+    <div class="ar-hint-text">کفش را روی پای خود قرار دهید و تصویر را تنظیم کنید</div>
+    <div class="ar-no-cam" id="arNoCam" style="display:none">
+      <div style="font-size:3rem;margin-bottom:16px">📷</div>
+      <div style="font-size:1rem;font-weight:700;margin-bottom:8px">دسترسی به دوربین لازم است</div>
+      <div style="font-size:0.82rem;color:#aaa;text-align:center;line-height:1.6">برای فعال کردن پرو مجازی، دسترسی به دوربین را در مرورگر خود تأیید کنید.</div>
+      <button class="ar-cam-btn" onclick="requestCamera()">🔓 اجازه دسترسی به دوربین</button>
+    </div>
+    <div class="ar-controls">
+      <div class="ar-controls-row">
+        <button class="ar-ctrl-btn" onclick="adjustAR('bigger')">➕ بزرگ‌تر</button>
+        <button class="ar-ctrl-btn" onclick="adjustAR('smaller')">➖ کوچک‌تر</button>
+      </div>
+      <div class="ar-controls-row">
+        <button class="ar-ctrl-btn" onclick="adjustAR('up')">⬆️ بالاتر</button>
+        <button class="ar-ctrl-btn" onclick="adjustAR('down')">⬇️ پایین‌تر</button>
+      </div>
+      <div class="ar-controls-row">
+        <button class="ar-ctrl-btn" style="background:rgba(0,150,0,0.7)" onclick="captureAR()">📸 گرفتن عکس</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY OVERLAY -->
+<div id="storyOverlay" class="overlay" onclick="this.classList.remove('show')">
+  <img id="fullStoryImg" src="" style="max-width:95%;max-height:95%;border-radius:10px;border:2px solid var(--amazon-orange);" onclick="event.stopPropagation()">
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== SUPABASE =====
+const SUPABASE_URL = 'https://wwrpgyiizygajlxgafeq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_VKI_GZxhzd6mBKfC9JwRjg_v7W7dLeZ';
+const USE_SUPABASE_PRODUCTS = false;
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ===== COLORS =====
+const allColors = {
+  'مشکی':    '#1a1a1a', 'سفید':    '#f0f0f0', 'آبی':     '#1565c0',
+  'قرمز':    '#c62828', 'خاکستری': '#9e9e9e', 'نارنجی':  '#e65100',
+  'قهوه‌ای': '#5d4037', 'زرد':     '#f9a825', 'سبز':     '#388e3c',
+  'بنفش':    '#6a1b9a', 'صورتی':   '#e91e63', 'کرم':     '#d7ccc8',
+  'Schwarz': '#1a1a1a', 'Weiß':    '#f0f0f0', 'Blau':    '#1565c0',
+  'Rot':     '#c62828', 'Grau':    '#9e9e9e', 'Orange':  '#e65100',
+  'Braun':   '#5d4037', 'Gelb':    '#f9a825', 'Grün':    '#388e3c',
+};
+
+// ===== DB → JS NORMALIZATION =====
+function normalizeProduct(row) {
+  // --- Brand از عنوان محصول ---
+  const t = (row.titel || '').toLowerCase();
+  let brand = 'سایر', brandEn = 'Other';
+  if      (t.includes('nike')        || t.includes('نایک'))       { brand='نایک';       brandEn='Nike'; }
+  else if (t.includes('jordan')      || t.includes('جردن'))       { brand='نایک';       brandEn='Jordan'; }
+  else if (t.includes('adidas')      || t.includes('آدیداس'))     { brand='آدیداس';     brandEn='Adidas'; }
+  else if (t.includes('puma')        || t.includes('پوما'))       { brand='پوما';       brandEn='Puma'; }
+  else if (t.includes('reebok')      || t.includes('ریباک'))      { brand='ریباک';      brandEn='Reebok'; }
+  else if (t.includes('new balance') || t.includes('نیوبالانس'))  { brand='نیوبالانس';  brandEn='New Balance'; }
+  else if (t.includes('vans')        || t.includes('ونز'))        { brand='ونز';        brandEn='Vans'; }
+  else if (t.includes('converse')    || t.includes('کانورس'))     { brand='کانورس';     brandEn='Converse'; }
+  else if (t.includes('salomon')     || t.includes('سالامون'))    { brand='سالامون';    brandEn='Salomon'; }
+  else if (t.includes('asics')       || t.includes('آسیکس'))      { brand='آسیکس';      brandEn='Asics'; }
+
+  // --- وضعیت (نو / استوک) از qualität ---
+  const q = (row.qualität || '').toLowerCase();
+  const condition = (
+    q.includes('gebraucht') || q.includes('used')    ||
+    q.includes('استوک')     || q.includes('دست دوم') ||
+    q.includes('occasion')  || q.includes('b-ware')  ||
+    q.includes('second')
+  ) ? 'used' : 'new';
+
+  // --- تخفیف: rabatt یا rabat ---
+  const discount  = Math.max(0, Math.round(Number(row.rabatt ?? row.rabat ?? 0)));
+
+  // --- قیمت‌ها ---
+  // note = قیمت فروش (بعد از تخفیف)
+  const price     = Number(row.note) || 0;
+  const origPrice = discount > 0 ? Math.round(price / (1 - discount / 100)) : price;
+  const save      = origPrice - price;
+
+  // --- بج ---
+  let badge = null, badgeText = null;
+  if      (discount >= 25)                    { badge = 'deal'; badgeText = 'تخفیف'; }
+  else if (condition === 'new' && discount > 0){ badge = 'new';  badgeText = 'جدید'; }
+
+  // --- سایزها: "38,39,40" یا "38-45" ---
+  const sizeStr = String(row.size || '');
+  let sizes = [];
+  if (sizeStr.includes('-') && !sizeStr.includes(',')) {
+    const [from, to] = sizeStr.split('-').map(Number);
+    if (!isNaN(from) && !isNaN(to)) for (let s = from; s <= to; s++) sizes.push(s);
+  } else {
+    sizes = sizeStr.split(/[,،\s\/]+/)
+      .map(s => parseInt(s.trim()))
+      .filter(s => !isNaN(s) && s >= 30 && s <= 55);
+  }
+
+  // --- رنگ‌ها: "مشکی,سفید" یا "Schwarz,Weiß" ---
+  const colorAliases = {
+    'schwarz':'مشکی','weiß':'سفید','weiss':'سفید','blau':'آبی',
+    'rot':'قرمز','grau':'خاکستری','orange':'نارنجی','braun':'قهوه‌ای',
+    'gelb':'زرد','grün':'سبز','grun':'سبز','pink':'صورتی',
+    'lila':'بنفش','beige':'کرم','bordeaux':'قرمز','navy':'آبی',
+  };
+  const colorStr = String(row.farbe || '');
+  const colors = colorStr
+    ? colorStr.split(/[,،\/|]+/).map(c => {
+        const lo = c.trim().toLowerCase();
+        return colorAliases[lo] || c.trim();
+      }).filter(Boolean)
+    : ['مشکی'];
+
+  return {
+    id:          row.id,
+    name:        row.titel || '—',
+    brand,       brandEn,
+    type:        condition === 'new' ? 'اورجینال' : 'استوک',
+    price,       origPrice,  discount,  save,
+    img:         row.foto || 'https://via.placeholder.com/500x400?text=No+Image',
+    badge,       badgeText,
+    rating:      '4.5',
+    reviews:     0,
+    condition,   sizes,      colors,
+    description: row.beschreibung || '',
+    shipping:    row.versand || '۳ تا ۵ روز کاری',
+    stock:       Number(row.bestand) || 0,
+    code:        row.code,
+    qualität:    row.qualität || '',
+  };
+}
+
+// ===== SAMPLE / FALLBACK PRODUCTS =====
+const sampleProducts = [
+  { id:1001, titel:'Nike Air Max 270 – کد 301', foto:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500', note:120, rabatt:20, bestand:8, size:'38,39,40,41,42,43', farbe:'مشکی,سفید', beschreibung:'کفش ورزشی نایک با کوشینگ Air Max برای راحتی حداکثری.', qualität:'Neuware', versand:'۳ تا ۵ روز کاری' },
+  { id:1002, titel:'Adidas Ultraboost 22 – کد 302', foto:'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500', note:95,  rabatt:30, bestand:5, size:'39,40,41,42,43,44', farbe:'آبی,سفید', beschreibung:'بهترین کفش دویدن آدیداس با فناوری Boost.', qualität:'Neuware', versand:'۳ تا ۵ روز کاری' },
+  { id:1003, titel:'Puma Suede Classic – کد 303', foto:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500', note:65,  rabatt:35, bestand:12, size:'38,39,40,41,42', farbe:'قرمز,مشکی', beschreibung:'کلاسیک پوما با جنس سوئد اصل.', qualität:'Gebraucht', versand:'۴ تا ۶ روز کاری' },
+  { id:1004, titel:'Nike Jordan 1 Retro – کد 304', foto:'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500', note:185, rabatt:10, bestand:3, size:'40,41,42,43,44,45', farbe:'مشکی,قرمز', beschreibung:'آیکونیک‌ترین کفش بسکتبال تاریخ.', qualität:'Neuware', versand:'۲ تا ۴ روز کاری' },
+  { id:1005, titel:'Adidas Stan Smith – کد 305', foto:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500', note:75,  rabatt:15, bestand:20, size:'37,38,39,40,41,42,43', farbe:'سفید,سبز', beschreibung:'کفش کلاسیک چرم اصل آدیداس.', qualität:'Neuware', versand:'۳ تا ۵ روز کاری' },
+  { id:1006, titel:'Reebok Classic Leather – کد 306', foto:'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500', note:55,  rabatt:40, bestand:7, size:'38,39,40,41,42', farbe:'سفید,خاکستری', beschreibung:'ریباک کلاسیک مانند نو، ارزش عالی.', qualität:'Gebraucht', versand:'۴ تا ۶ روز کاری' },
+  { id:1007, titel:'Nike Air Force 1 – کد 307', foto:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500', note:110, rabatt:0,  bestand:15, size:'38,39,40,41,42,43,44', farbe:'سفید', beschreibung:'جاودانه‌ترین اسنیکر نایک.', qualität:'Neuware', versand:'۳ تا ۵ روز کاری' },
+  { id:1008, titel:'Adidas Superstar Shell Toe – کد 308', foto:'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500', note:80,  rabatt:25, bestand:9, size:'39,40,41,42,43,44,45', farbe:'سفید,مشکی', beschreibung:'سوپراستار اصل آدیداس با نوک صدفی.', qualität:'Neuware', versand:'۳ تا ۵ روز کاری' },
+  { id:1009, titel:'Puma RS-X Bold – کد 309', foto:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500', note:88,  rabatt:20, bestand:6, size:'40,41,42,43,44', farbe:'نارنجی,مشکی', beschreibung:'پوما RS-X با طراحی جسور و چانکی.', qualität:'Neuware', versand:'۳ تا ۵ روز کاری' },
+  { id:1010, titel:'Nike ZoomX Vaporfly – کد 310', foto:'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500', note:210, rabatt:10, bestand:4, size:'40,41,42,43,44', farbe:'آبی,نارنجی', beschreibung:'کفش مسابقه حرفه‌ای با فناوری ZoomX.', qualität:'Neuware', versand:'۲ تا ۴ روز کاری' },
+  { id:1011, titel:'Adidas NMD R1 – کد 311', foto:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500', note:99,  rabatt:30, bestand:11, size:'38,39,40,41,42,43', farbe:'مشکی,قرمز', beschreibung:'NMD آدیداس با پلاگ‌های EVA بیرونی.', qualität:'Gebraucht', versand:'۴ تا ۶ روز کاری' },
+  { id:1012, titel:'Reebok Nano X2 – کد 312', foto:'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500', note:115, rabatt:15, bestand:8, size:'39,40,41,42,43,44,45', farbe:'خاکستری,مشکی', beschreibung:'بهترین کفش تمرین قدرتی ریباک.', qualität:'Neuware', versand:'۳ تا ۵ روز کاری' },
+];
+
+// ===== LOAD FROM SUPABASE =====
+const products = [];
+
+async function loadProductsFromDB() {
+  document.getElementById('mainGrid').innerHTML = `
+    <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-light)">
+      <div style="font-size:2.5rem;margin-bottom:14px">⏳</div>
+      <div style="font-size:0.9rem;font-weight:500">در حال بارگذاری محصولات...</div>
+    </div>`;
+
+  if (!USE_SUPABASE_PRODUCTS) {
+    useSampleProducts({ showNotice: false });
+    return;
+  }
+
+  const { data, error } = await sb
+    .from('Produkt')
+    .select('*')
+    .order('id', { ascending: true });
+
+  if (error) {
+    console.warn('Supabase error, loading sample products:', error.message);
+    useSampleProducts();
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    // جدول خالی است — محصولات نمونه نمایش داده می‌شوند
+    useSampleProducts();
+    return;
+  }
+
+  products.length = 0;
+  data.forEach(row => products.push(normalizeProduct(row)));
+
+  updateTabCounts();
+  renderDeals();
+  renderStories();
+  applyFilters();
+}
+
+function useSampleProducts(options = {}) {
+  const { showNotice = true } = options;
+  products.length = 0;
+  sampleProducts.forEach(row => products.push(normalizeProduct(row)));
+  updateTabCounts();
+  renderDeals();
+  renderStories();
+  applyFilters();
+  if (!showNotice) return;
+  // نمایش بنر اطلاع‌رسانی به ادمین
+  const grid = document.getElementById('mainGrid');
+  const notice = document.createElement('div');
+  notice.style.cssText = 'grid-column:1/-1;background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;font-size:0.78rem;color:#795548;margin-bottom:8px;display:flex;align-items:center;gap:8px;';
+  notice.innerHTML = '⚠️ <span>جدول <strong>Produkt</strong> در Supabase خالی است. این محصولات نمونه هستند.</span>';
+  grid.prepend(notice);
+}
+
+// ===== STATE =====
+let filteredProducts = [];
+let selectedProduct = null;
+let selectedSize = null;
+let wishlist = new Set(JSON.parse(localStorage.getItem('arefWishlist')||'[]'));
+let cart = JSON.parse(localStorage.getItem('arefCart')||'[]');
+let currentBrandFilter = 'all';
+let currentCondition = 'new';
+let currentSizeFilter = null;
+let currentColorFilter = null;
+let pickedStar = 0;
+
+// ===== CONDITION SWITCH =====
+function switchCondition(cond){
+  currentCondition = cond;
+  document.getElementById('tabNew').classList.toggle('active', cond==='new');
+  document.getElementById('tabUsed').classList.toggle('active', cond==='used');
+  document.getElementById('bannerNew').classList.toggle('show', cond==='new');
+  document.getElementById('bannerUsed').classList.toggle('show', cond==='used');
+  // reset all filters
+  currentBrandFilter = 'all';
+  currentSizeFilter = null;
+  currentColorFilter = null;
+  document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+  document.querySelector('#filterRow .chip').classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-item').classList.add('active');
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  applyFilters();
+  renderStories();
+  document.getElementById('mainGrid').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function updateTabCounts(){
+  document.getElementById('countNew').textContent = products.filter(p=>p.condition==='new').length;
+  document.getElementById('countUsed').textContent = products.filter(p=>p.condition==='used').length;
+}
+
+// ===== RENDER =====
+function renderGrid(list){
+  document.getElementById('resultCount').textContent = list.length;
+  if(!list.length){
+    document.getElementById('mainGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);font-size:0.88rem">هیچ محصولی با این فیلتر یافت نشد.</div>`;
+    return;
+  }
+  document.getElementById('mainGrid').innerHTML = list.map(p=>{
+    const soldout   = p.stock === 0;
+    const colorDots = p.colors.map(c=>`<div class="card-color-dot" style="background:${allColors[c]||'#ccc'};${c==='سفید'?'border:1px solid #ccc':''}" title="${c}"></div>`).join('');
+    return `
+    <div class="card${soldout?' soldout':''}" onclick="openProduct(${p.id})">
+      ${p.badge && !soldout ? `<div class="card-badge ${p.badge}">${p.badgeText}</div>` : ''}
+      ${soldout ? `<div class="card-soldout-overlay"><div class="soldout-stamp">Ausverkauft ناموجود</div></div>` : ''}
+      <div class="card-cond-ribbon ${p.condition==='new'?'ribbon-new':'ribbon-used'}">${p.condition==='new'?'✨ نو':'♻️ استوک'}</div>
+      <div class="wish-btn ${wishlist.has(p.id)?'wished':''}" onclick="toggleWish(event,${p.id})">${wishlist.has(p.id)?'❤️':'🤍'}</div>
+      <img src="${p.img}" loading="lazy" alt="${p.name}" onclick="event.stopPropagation();openImageFull('${p.img}')">
+      <div class="card-body">
+        <div class="card-brand">${p.brandEn} | ${p.type}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-stars">★★★★☆ <span class="count">(${p.reviews})</span></div>
+        <div class="card-price-row">
+          <span class="price-main">${soldout?'<span style="color:#999">—</span>':p.price+' €'}</span>
+          ${!soldout && p.origPrice > p.price ? `<span class="price-old">${p.origPrice} €</span>` : ''}
+        </div>
+        ${!soldout && p.save > 0 ? `<div class="price-save">صرفه‌جویی: ${p.save} € (${p.discount}%)</div>` : ''}
+        <div class="card-colors">${colorDots}</div>
+        <div class="card-delivery">${soldout ? '❌ ناموجود — Ausverkauft' : '🚀 ارسال ۳-۵ روز'}</div>
+        <button class="card-add-btn" ${soldout?'disabled':''}
+          onclick="${soldout?'event.stopPropagation();openProduct('+p.id+')':`quickAdd(event,${p.id})`}">
+          ${soldout ? '📬 Nachbestellung' : '🛒 افزودن سریع'}
+        </button>
+      </div>
+    </div>`
+  }).join('');
+}
+
+function renderStories(){
+  const row = document.getElementById('storyRow');
+  row.innerHTML = '';
+  products.filter(p=>p.condition===currentCondition).slice(0,12).forEach((p,i)=>{
+    const div = document.createElement('div');
+    div.className = 'story-item';
+    div.innerHTML = `<div class="story-ring ${i>6?'seen':''}"><img src="${p.img}"></div><span>${p.brandEn}</span>`;
+    div.onclick = () => {
+      document.getElementById('fullStoryImg').src = p.img;
+      document.getElementById('storyOverlay').classList.add('show');
+      div.querySelector('.story-ring').classList.add('seen');
+    };
+    row.appendChild(div);
+  });
+}
+
+function renderDeals(){
+  const row = document.getElementById('dealsRow');
+  products.filter(p=>p.badge==='deal').slice(0,8).forEach(p=>{
+    const div = document.createElement('div');
+    div.className = 'deal-item';
+    div.innerHTML = `<img src="${p.img}"><div class="deal-item-info"><div class="dname">${p.brandEn}</div><div class="dprice">${p.price}€</div></div>`;
+    div.onclick = ()=>openProduct(p.id);
+    row.appendChild(div);
+  });
+}
+
+function openImageFull(url){
+  const hi = url.replace(/([?&])w=\d+/, '$1w=1600');
+  document.getElementById('fullStoryImg').src = hi;
+  document.getElementById('storyOverlay').classList.add('show');
+}
+
+// ===== FILTERS =====
+function filterBrand(brand, btn){
+  currentBrandFilter = brand;
+  document.querySelectorAll('#filterRow .chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+function navFilter(brand, btn){
+  currentBrandFilter = brand;
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+  document.getElementById('mainGrid').scrollIntoView({behavior:'smooth'});
+}
+function filterSize(size, btn){
+  if(currentSizeFilter===size){
+    currentSizeFilter = null;
+    btn.classList.remove('active');
+  } else {
+    currentSizeFilter = size;
+    document.querySelectorAll('.size-chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  applyFilters();
+}
+function filterColor(colorName, dot){
+  if(currentColorFilter===colorName){
+    currentColorFilter = null;
+    document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));
+  } else {
+    currentColorFilter = colorName;
+    document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));
+    dot.classList.add('active');
+  }
+  applyFilters();
+}
+function applyFilters(){
+  let list = products.filter(p=>p.condition===currentCondition);
+  if(currentBrandFilter!=='all'){
+    if(currentBrandFilter==='اورجینال'||currentBrandFilter==='های‌کپی'){
+      list = list.filter(p=>p.type===currentBrandFilter);
+    } else {
+      list = list.filter(p=>p.brand===currentBrandFilter);
+    }
+  }
+  if(currentSizeFilter) list = list.filter(p=>p.sizes.includes(currentSizeFilter));
+  if(currentColorFilter) list = list.filter(p=>p.colors.includes(currentColorFilter));
+  const sv = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(sv) list = list.filter(p=>
+    p.name.toLowerCase().includes(sv) ||
+    p.brandEn.toLowerCase().includes(sv) ||
+    String(p.code).includes(sv) ||
+    (p.description && p.description.toLowerCase().includes(sv))
+  );
+  filteredProducts = list;
+  renderGrid(list);
+}
+function liveSearch(){ applyFilters(); }
+function sortProducts(type, btn){
+  document.querySelectorAll('.sort-option').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  let list = [...filteredProducts];
+  if(type==='price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(type==='price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(type==='top-rated') list.sort((a,b)=>b.reviews-a.reviews);
+  renderGrid(list);
+}
+
+// ===== PRODUCT DETAIL =====
+function openProduct(id){
+  selectedProduct = products.find(p=>p.id===id);
+  selectedSize = null;
+  const p = selectedProduct;
+  document.getElementById('detailImg').src = p.img;
+  document.getElementById('detailImg').onclick = ()=>openImageFull(p.img);
+  document.getElementById('detailBrand').textContent = p.brandEn + " | " + p.type;
+  document.getElementById('detailName').textContent = p.name;
+  document.getElementById('detailTopTitle').textContent = p.brandEn;
+  document.getElementById('detailRating').textContent = p.rating + " ستاره (" + p.reviews + " نظر)";
+  document.getElementById('detailPrice').textContent = p.price + " €";
+  document.getElementById('detailOld').textContent = "قیمت قبلی: " + p.origPrice + " €";
+  document.getElementById('detailSave').textContent = "شما " + p.save + "€ صرفه‌جویی کردید (" + p.discount + "٪ تخفیف)";
+  document.getElementById('detailCondBadge').innerHTML = p.condition==='new'
+    ? `<span class="detail-cond-badge dcb-new">✨ کالای نو — Neuware</span>`
+    : `<span class="detail-cond-badge dcb-used">♻️ مانند نو / استوک — Gebrauchtware</span>`;
+  // colors
+  document.getElementById('detailColors').innerHTML = p.colors.map(c=>`
+    <div style="display:flex;align-items:center;gap:6px">
+      <div style="width:20px;height:20px;border-radius:50%;background:${allColors[c]};border:1px solid rgba(0,0,0,0.15)"></div>
+      <span style="font-size:0.8rem">${c}</span>
+    </div>`).join('');
+  // features — از Supabase (beschreibung) + اطلاعات ارسال + موجودی
+  const descRows = p.description
+    ? `<div class="feature-row"><span class="feature-icon">📝</span><span>${p.description}</span></div>`
+    : '';
+  const stockRow = p.stock > 0
+    ? `<div class="feature-row"><span class="feature-icon">✅</span><span>موجودی انبار: <strong>${p.stock}</strong> جفت</span></div>`
+    : `<div class="feature-row"><span class="feature-icon">❌</span><span style="color:var(--amazon-red)">ناموجود — با پشتیبانی تماس بگیرید</span></div>`;
+  const shippingRow = `<div class="feature-row"><span class="feature-icon">🚀</span><span>ارسال: ${p.shipping}</span></div>`;
+  const codeRow = p.code
+    ? `<div class="feature-row"><span class="feature-icon">🔖</span><span>کد محصول: ${p.code}</span></div>`
+    : '';
+  const condRows = p.condition === 'new' ? `
+    <div class="feature-row"><span class="feature-icon">✅</span><span>ضمانت ۱۰۰٪ اصالت کالا</span></div>
+    <div class="feature-row"><span class="feature-icon">📦</span><span>بسته‌بندی اختصاصی برند</span></div>
+    <div class="feature-row"><span class="feature-icon">🔄</span><span>امکان مرجوعی تا ۱۴ روز</span></div>
+    <div class="feature-row"><span class="feature-icon">🌍</span><span>ارسال به سراسر اروپا</span></div>` : `
+    <div class="feature-row"><span class="feature-icon">♻️</span><span>کالای استوک در حالت بسیار خوب</span></div>
+    <div class="feature-row"><span class="feature-icon">🔍</span><span>بازرسی و تأیید کیفیت توسط تیم عارف</span></div>
+    <div class="feature-row"><span class="feature-icon">💰</span><span>قیمت مناسب‌تر نسبت به نو</span></div>
+    <div class="feature-row"><span class="feature-icon">🔄</span><span>امکان مرجوعی تا ۷ روز</span></div>`;
+  document.getElementById('detailFeatures').innerHTML = descRows + stockRow + shippingRow + codeRow + condRows;
+  // sizes — از ستون size در Supabase
+  const allSizeRange = Array.from({length: 18}, (_, i) => i + 35); // 35-52 پوشش کامل
+  const availSizes   = new Set(p.sizes);
+  const sizeDisplay  = p.sizes.length > 0 ? allSizeRange.filter(s => s >= Math.min(...p.sizes) && s <= Math.max(...p.sizes)) : p.sizes;
+  document.getElementById('sizeGrid').innerHTML = (sizeDisplay.length ? sizeDisplay : p.sizes).map(s=>{
+    const avail = availSizes.has(s);
+    return `<button class="size-btn ${avail?'':'unavailable'}" ${avail?`onclick="selectSize(this,${s})"`:''} >${s}</button>`;
+  }).join('');
+  // موجودی و ارسال واقعی از DB
+  const stockEl    = document.getElementById('detailStockInfo');
+  const shippingEl = document.getElementById('detailShippingInfo');
+  const soldout    = p.stock === 0;
+  if (!soldout) {
+    stockEl.style.color  = 'var(--amazon-green)';
+    stockEl.textContent  = `✅ موجود در انبار (${p.stock} جفت)`;
+  } else {
+    stockEl.style.color  = 'var(--amazon-red)';
+    stockEl.textContent  = '❌ موجودی تمام شد — Ausverkauft';
+  }
+  shippingEl.textContent = `🚀 ارسال: ${p.shipping}`;
+
+  // Ausverkauft-Bar & Nachbestellung Box
+  document.getElementById('soldoutBar').style.display = soldout ? 'flex' : 'none';
+  const nbBox     = document.getElementById('nbBox');
+  const addBtn    = document.getElementById('btnAddCart');
+  const showNB    = soldout && p.condition === 'new' && isNachbestellungAktiv();
+  nbBox.style.display       = showNB ? 'block' : 'none';
+  addBtn.disabled           = soldout;
+  addBtn.style.opacity      = soldout ? '0.45' : '1';
+  addBtn.style.cursor       = soldout ? 'not-allowed' : 'pointer';
+  addBtn.textContent        = soldout ? '❌ Ausverkauft — ناموجود' : '🛒 افزودن به سبد خرید';
+  // Reset Nachbestellung form
+  document.getElementById('nbForm').style.display    = 'block';
+  document.getElementById('nbSuccess').style.display = 'none';
+  document.getElementById('nbName').value            = '';
+  document.getElementById('nbContact').value         = '';
+
+  loadReviews(p.id);
+  openPanel('productPage');
+  document.getElementById('productPage').scrollTop = 0;
+}
+
+function selectSize(btn, size){
+  document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSize = size;
+}
+function addToCart(){
+  if(!selectedSize){ showToast('⚠️ لطفاً ابتدا سایز انتخاب کنید'); return; }
+  cart.push({...selectedProduct, size:selectedSize, cartId:Date.now()});
+  saveCart(); closePanel('productPage'); showToast('✅ به سبد خرید اضافه شد!');
+}
+function quickAdd(e, id){
+  e.stopPropagation();
+  const p = products.find(x=>x.id===id);
+  cart.push({...p, size:p.sizes[0]||40, cartId:Date.now()});
+  saveCart(); showToast('✅ ' + p.brandEn + ' به سبد اضافه شد');
+}
+
+// ===== SIZE GUIDE =====
+function openSizeGuide(){ document.getElementById('sizeGuideOverlay').classList.add('show'); }
+function closeSizeGuide(){ document.getElementById('sizeGuideOverlay').classList.remove('show'); }
+
+// ===== REVIEWS =====
+const seedNames    = ['علی رضایی','سارا محمدی','محمد احمدی','فاطمه کریمی','رضا نجفی','مریم صادقی'];
+const seedComments = [
+  'کیفیت عالی، دقیقاً همون چیزی که توی عکس بود.',
+  'ارسال سریع و بسته‌بندی خوب. خیلی راضی‌ام.',
+  'سایز درست بود. راحتی پا فوق‌العاده‌ست.',
+  'قیمت در مقابل کیفیت عالیه. پیشنهاد می‌کنم.',
+  'رنگش دقیقاً همون توی عکسه. خوشم اومد.',
+  'دومین باره از اینجا می‌خرم. همیشه راضی بودم.',
+];
+const seedRatings  = [5,4,5,4,5,4];
+const seedDates    = ['۱۴۰۳/۹/۱۲','۱۴۰۳/۱۰/۳','۱۴۰۳/۸/۲۵','۱۴۰۳/۱۱/۷','۱۴۰۳/۷/۱۸','۱۴۰۳/۱۰/۲۲'];
+
+function loadReviews(pid){
+  const seedCount = 2 + (pid % 2);
+  const seed = [];
+  for(let i=0; i<seedCount; i++){
+    const idx = (pid+i) % seedNames.length;
+    seed.push({ name:seedNames[idx], rating:seedRatings[(pid+i)%6], text:seedComments[(pid+i)%6], date:seedDates[(pid+i)%6], verified:true });
+  }
+  const user = JSON.parse(localStorage.getItem('arefReviews_'+pid)||'[]');
+  const all = [...seed, ...user];
+  const avg = (all.reduce((s,r)=>s+r.rating,0)/all.length).toFixed(1);
+  const starsStr = n => '★'.repeat(n)+'☆'.repeat(5-n);
+
+  // Summary
+  document.getElementById('reviewsSummary').innerHTML = `
+    <div style="text-align:center;flex-shrink:0">
+      <div class="rating-big-num">${avg}</div>
+      <div class="rating-stars-big">${starsStr(Math.round(avg))}</div>
+      <div class="rating-count-lbl">${all.length} نظر</div>
+    </div>
+    <div style="flex:1">
+      ${[5,4,3,2,1].map(s=>{
+        const cnt = all.filter(r=>r.rating===s).length;
+        const pct = Math.round(cnt/all.length*100)||0;
+        return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <span style="font-size:0.72rem;color:var(--text-light);min-width:14px;text-align:center">${s}</span>
+          <span style="font-size:0.7rem;color:#e47911">★</span>
+          <div style="flex:1;height:6px;background:#eee;border-radius:3px;overflow:hidden">
+            <div style="width:${pct}%;height:100%;background:#e47911;border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.7rem;color:var(--text-light);min-width:18px">${cnt}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+  // List
+  document.getElementById('reviewsList').innerHTML = all.map(r=>`
+    <div class="review-item">
+      <div class="review-meta">
+        <div>
+          <span class="reviewer-name">${r.name}</span>
+          ${r.verified?'<span class="review-verified">خرید تأیید شده</span>':''}
+        </div>
+        <span class="review-date">${r.date||'تازه'}</span>
+      </div>
+      <div class="review-stars-row">${starsStr(r.rating)}</div>
+      <div class="review-text-body">${r.text}</div>
+    </div>`).join('');
+
+  // Reset form
+  pickedStar = 0;
+  updateStarUI();
+  document.getElementById('reviewName').value = '';
+  document.getElementById('reviewText').value = '';
+  document.getElementById('reviewForm').classList.remove('open');
+}
+
+function toggleReviewForm(){
+  document.getElementById('reviewForm').classList.toggle('open');
+}
+function pickStar(n){
+  pickedStar = n;
+  updateStarUI();
+}
+function updateStarUI(){
+  document.querySelectorAll('#starPicker span').forEach((s,i)=>{
+    s.style.color = (i+1) <= pickedStar ? '#e47911' : '#ddd';
+  });
+}
+function submitReview(){
+  const name = document.getElementById('reviewName').value.trim();
+  const text = document.getElementById('reviewText').value.trim();
+  if(!pickedStar){ showToast('⚠️ لطفاً امتیاز دهید'); return; }
+  if(!name){ showToast('⚠️ نام خود را وارد کنید'); return; }
+  if(!text){ showToast('⚠️ نظر خود را بنویسید'); return; }
+  const pid = selectedProduct.id;
+  const reviews = JSON.parse(localStorage.getItem('arefReviews_'+pid)||'[]');
+  reviews.push({ name, rating:pickedStar, text, date:'همین الان', verified:false });
+  localStorage.setItem('arefReviews_'+pid, JSON.stringify(reviews));
+  showToast('✅ نظر شما ثبت شد. ممنون!');
+  loadReviews(pid);
+}
+
+// ===== ORDER TRACKING =====
+const trackingStatuses = {
+  'ثبت': { title:'سفارش ثبت شد', sub:'سفارش شما با موفقیت دریافت شد.', time:'روز اول', status:'done' },
+  'آماده': { title:'در حال آماده‌سازی', sub:'بسته‌بندی و آماده‌سازی برای ارسال.', time:'روز دوم', status:'done' },
+  'ارسال': { title:'تحویل به پست', sub:'بسته به سرویس ارسال تحویل داده شد.', time:'روز سوم', status:'active' },
+  'درمسیر': { title:'در مسیر تحویل', sub:'بسته در مسیر است.', time:'انتظار', status:'pending' },
+  'تحویل': { title:'تحویل به مشتری', sub:'بسته تحویل داده شد.', time:'—', status:'pending' }
+};
+
+async function doTrack(){
+  const code = document.getElementById('trackCodeInput').value.trim();
+  const card = document.getElementById('trackingResultCard');
+  if(!code){ showToast('⚠️ لطفاً کد رهگیری را وارد کنید'); return; }
+
+  // Loading state
+  card.classList.add('show');
+  card.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-light)">
+    <div style="font-size:2rem;margin-bottom:10px">⏳</div>
+    <div>در حال جستجو...</div>
+  </div>`;
+
+  const { data, error } = await sb
+    .from('orders')
+    .select('*')
+    .eq('tracking_code', code)
+    .single();
+
+  if(error || !data){
+    card.innerHTML = `<div style="text-align:center;padding:24px">
+      <div style="font-size:2rem;margin-bottom:10px">🔍</div>
+      <div style="font-weight:700;color:var(--amazon-red);margin-bottom:6px">سفارشی یافت نشد</div>
+      <div style="font-size:0.82rem;color:var(--text-light)">کد رهگیری <strong>${code}</strong> در سیستم موجود نیست.<br>لطفاً کد را بررسی کنید.</div>
+    </div>`;
+    return;
+  }
+
+  // Map status string → stage index
+  const statusOrder = ['ثبت','آماده','ارسال','درمسیر','تحویل'];
+  const currentIdx = statusOrder.indexOf(data.status);
+  const stageKeys = Object.keys(trackingStatuses);
+
+  // Format date
+  const orderDate = data.created_at
+    ? new Date(data.created_at).toLocaleDateString('fa-IR')
+    : '—';
+  const deliveryEst = data.estimated_delivery || '۳ تا ۵ روز کاری';
+
+  card.innerHTML = `
+    <div style="font-weight:800;font-size:0.95rem;margin-bottom:12px;color:var(--amazon-blue)">نتیجه پیگیری</div>
+    <div class="tracking-order-info">
+      <div><div class="toi-label">کد رهگیری</div><div class="toi-value">${data.tracking_code}</div></div>
+      ${data.customer_name ? `<div><div class="toi-label">نام مشتری</div><div class="toi-value">${data.customer_name}</div></div>` : ''}
+      ${data.product_name  ? `<div><div class="toi-label">محصول</div><div class="toi-value">${data.product_name}</div></div>` : ''}
+      <div><div class="toi-label">تاریخ سفارش</div><div class="toi-value">${orderDate}</div></div>
+      <div><div class="toi-label">وضعیت فعلی</div><div class="toi-value" style="color:var(--amazon-orange)">${trackingStatuses[stageKeys[Math.max(currentIdx,0)]].title}</div></div>
+      <div><div class="toi-label">تخمین تحویل</div><div class="toi-value">${deliveryEst}</div></div>
+    </div>
+    <div class="timeline-wrap">
+      ${stageKeys.map((key,i)=>{
+        const st = i < currentIdx ? 'done' : i===currentIdx ? 'active' : 'pending';
+        const icon = st==='done'?'✓':st==='active'?'●':'○';
+        return `<div class="tl-step">
+          <div class="tl-content" style="padding-right:14px">
+            <div class="tl-title ${st}">${trackingStatuses[key].title}</div>
+            <div class="tl-sub">${trackingStatuses[key].sub}</div>
+            ${st!=='pending'?`<div class="tl-time">${trackingStatuses[key].time}</div>`:''}
+          </div>
+          <div class="tl-dot ${st}">${icon}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="tracking-contact-tip">
+      💬 اگر سوالی دارید با پشتیبانی واتس‌اپ تماس بگیرید: <strong>+989388437317</strong>
+    </div>
+  `;
+}
+
+// ===== PANEL NAV =====
+function openPanel(id){
+  document.getElementById(id).classList.add('open');
+  if(id==='cartPage') renderCart();
+}
+function closePanel(id){ document.getElementById(id).classList.remove('open'); }
+function goHome(){ ['productPage','cartPage','settingsPage','checkoutPage','trackingPage'].forEach(closePanel); }
+
+// ===== CART =====
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  document.getElementById('cartCountHeader').textContent = cart.length ? `(${cart.length} آیتم)` : '';
+  if(!cart.length){
+    body.innerHTML = `<div class="empty-cart"><div class="icon">🛍️</div><h3>سبد خرید شما خالی است</h3><p>محصولات مورد نظر خود را اضافه کنید</p><button class="empty-cart-btn" onclick="closePanel('cartPage')">ادامه خرید</button></div>`;
+    return;
+  }
+  let subtotal = cart.reduce((s,i)=>s+i.price,0);
+  const shipping = subtotal>200 ? 0 : 9.99;
+  body.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <input type="checkbox" class="cart-checkbox" checked>
+      <img src="${item.img}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div style="font-size:0.75rem;color:var(--text-light);margin-bottom:2px">سایز: ${item.size}</div>
+        <div style="font-size:0.72rem;color:${item.condition==='new'?'var(--amazon-green)':'#e65100'};margin-bottom:4px">${item.condition==='new'?'✨ کالای نو':'♻️ استوک'}</div>
+        <div class="cart-item-price">${item.price} €</div>
+        <div class="cart-item-delivery">🚀 ارسال ۳-۵ روز کاری</div>
+        <div><span class="cart-delete-btn" onclick="removeFromCart(${item.cartId})">🗑️ حذف</span></div>
+      </div>
+    </div>`).join('') + `
+  <div class="subtotal-box">
+    <div class="subtotal-row"><span>جمع محصولات:</span><span>${subtotal.toFixed(2)} €</span></div>
+    <div class="subtotal-row"><span>هزینه ارسال:</span><span>${shipping===0?'<span style="color:var(--amazon-green)">رایگان!</span>':shipping.toFixed(2)+' €'}</span></div>
+    ${shipping>0?`<div style="font-size:0.75rem;color:var(--amazon-green);margin-bottom:6px">برای ارسال رایگان ${(200-subtotal).toFixed(0)}€ دیگر خرید کنید</div>`:''}
+    <hr class="subtotal-divider">
+    <div class="subtotal-row subtotal-total"><span>مجموع نهایی:</span><span style="color:var(--amazon-red);font-size:1.05rem">${(subtotal+shipping).toFixed(2)} €</span></div>
+    <button class="cart-checkout-btn" onclick="goToCheckout()">⚡ ادامه و پرداخت</button>
+  </div>`;
+}
+function removeFromCart(cartId){
+  cart = cart.filter(i=>i.cartId!==cartId);
+  saveCart(); renderCart();
+}
+
+// ===== CHECKOUT =====
+function goToCheckout(){
+  if(!cart.length){ showToast('⚠️ سبد خرید شما خالی است'); return; }
+  let subtotal = cart.reduce((s,i)=>s+i.price,0);
+  const shipping = subtotal>200 ? 0 : 9.99;
+  document.getElementById('co_total').textContent = (subtotal+shipping).toFixed(2) + ' €';
+  closePanel('cartPage');
+  openPanel('checkoutPage');
+  document.getElementById('checkoutPage').scrollTop = 0;
+}
+function closeCheckout(){ closePanel('checkoutPage'); openPanel('cartPage'); }
+function submitPayment(){
+  const nameField = document.getElementById('co_fullname');
+  const phoneField = document.getElementById('co_phone');
+  const addressField = document.getElementById('co_address');
+  const name = nameField.value.trim(), phone = phoneField.value.trim(), address = addressField.value.trim();
+  [nameField,phoneField,addressField].forEach(f=>f.style.borderColor='');
+  let errors = [];
+  if(!name){ errors.push('نام'); nameField.style.borderColor='var(--amazon-red)'; }
+  if(!phone){ errors.push('شماره'); phoneField.style.borderColor='var(--amazon-red)'; }
+  if(!address){ errors.push('آدرس'); addressField.style.borderColor='var(--amazon-red)'; }
+  if(errors.length){ showToast('⚠️ لطفاً پر کنید: ' + errors.join('، ')); return; }
+  const btn = document.querySelector('.pay-button');
+  btn.textContent = '⏳ درحال پردازش...'; btn.disabled = true;
+  const totalEur = parseFloat(document.getElementById('co_total').textContent);
+  const MERCHANT_ID = 'YOUR_ZARINPAL_MERCHANT_ID_HERE';
+  if(MERCHANT_ID==='YOUR_ZARINPAL_MERCHANT_ID_HERE'){
+    showToast('❌ Merchant ID تنظیم نشده.');
+    btn.textContent = '🔒 انتقال به درگاه امن بانک'; btn.disabled = false;
+    return;
+  }
+  fetch('https://api.zarinpal.com/rest/web/pay/',{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ merchant_id:MERCHANT_ID, amount:Math.round(totalEur*35000), callback_url:'https://arefshoes.netlify.app/erfolg', description:'خرید از فروشگاه عارف', mobile:phone })
+  }).then(r=>r.json()).then(data=>{
+    if(data.status===100||data.status===101){
+      localStorage.setItem('order_data', JSON.stringify({name,phone,address,amount:Math.round(totalEur*35000),timestamp:new Date().toISOString()}));
+      cart=[]; saveCart();
+      window.location.href=`https://www.zarinpal.com/pg/StartPay/${data.authority}`;
+    } else { showToast('❌ خطا در اتصال به درگاه'); btn.textContent='🔒 انتقال به درگاه امن بانک'; btn.disabled=false; }
+  }).catch(err=>{ showToast('❌ ' + err.message); btn.textContent='🔒 انتقال به درگاه امن بانک'; btn.disabled=false; });
+}
+function handleZarinpalCallback(){
+  const p = new URLSearchParams(window.location.search);
+  if(p.get('Status')==='OK' && p.get('Authority')){
+    alert('✅ پرداخت موفق! سفارش ثبت شد.'); cart=[]; saveCart();
+  }
+}
+
+// ===== UTILS =====
+function openWhatsApp(){ window.open('https://wa.me/989388437317'); }
+function saveCart(){ localStorage.setItem('arefCart',JSON.stringify(cart)); updateCartBadge(); }
+function updateCartBadge(){ document.getElementById('cartCount').textContent = cart.length; }
+function toggleWish(e,id){
+  e.stopPropagation();
+  if(wishlist.has(id)) wishlist.delete(id);
+  else { wishlist.add(id); showToast('❤️ به علاقه‌مندی‌ها اضافه شد'); }
+  localStorage.setItem('arefWishlist',JSON.stringify([...wishlist]));
+  renderGrid(filteredProducts);
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+function subscribeUser(){
+  const v = document.getElementById('sub_contact').value.trim();
+  if(!v){ showToast('⚠️ ایمیل یا شماره وارد کنید'); return; }
+  const subs = JSON.parse(localStorage.getItem('arefSubscribers')||'[]');
+  subs.push({v, date:new Date().toISOString()});
+  localStorage.setItem('arefSubscribers',JSON.stringify(subs));
+  showToast('✅ ثبت شد!'); document.getElementById('sub_contact').value='';
+}
+function exportSubscribers(){
+  const subs = JSON.parse(localStorage.getItem('arefSubscribers')||'[]');
+  if(!subs.length){ showToast('ℹ️ هیچ مشترکی یافت نشد'); return; }
+  const csv = ['contact,date'].concat(subs.map(s=>`${s.v},${s.date}`)).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='subscribers.csv'; a.click();
+}
+function toggleFAQ(idx){
+  const ans = document.getElementById('faq_ans_'+idx), q = document.getElementById('faq_q_'+idx);
+  if(!ans) return;
+  const open = ans.style.display==='block';
+  ans.style.display = open?'none':'block';
+  q.querySelector('span').textContent = open?'+':'−';
+}
+
+// ===== NACHBESTELLUNG + ADMIN =====
+const ADMIN_PIN = '1234'; // ← رمز را اینجا تغییر دهید / PIN hier ändern
+
+function isNachbestellungAktiv() {
+  // default: aktiv (true), außer Admin hat es deaktiviert
+  return localStorage.getItem('arefNachbestellungAktiv') !== 'false';
+}
+
+function saveNachbestellungSetting() {
+  const aktiv = document.getElementById('nbToggle').checked;
+  localStorage.setItem('arefNachbestellungAktiv', aktiv ? 'true' : 'false');
+  showToast(aktiv ? '✅ Nachbestellung aktiviert' : '🚫 Nachbestellung deaktiviert');
+  // Wenn gerade ein Produkt offen ist, Anzeige aktualisieren
+  if (selectedProduct) openProduct(selectedProduct.id);
+}
+
+function checkAdminPin() {
+  const pin = document.getElementById('adminPinInput').value;
+  if (pin === ADMIN_PIN) {
+    document.getElementById('adminLockArea').style.display = 'none';
+    const content = document.getElementById('adminContent');
+    content.style.display = 'block';
+    document.getElementById('nbToggle').checked = isNachbestellungAktiv();
+    localStorage.setItem('arefAdminSession', '1');
+  } else {
+    showToast('❌ رمز اشتباه است / Falscher PIN');
+    document.getElementById('adminPinInput').value = '';
+  }
+}
+
+function adminLogout() {
+  localStorage.removeItem('arefAdminSession');
+  document.getElementById('adminContent').style.display = 'none';
+  document.getElementById('adminLockArea').style.display = 'flex';
+  document.getElementById('adminPinInput').value = '';
+  showToast('🔒 Admin abgemeldet');
+}
+
+function initAdminPanel() {
+  // Sitzung wiederherstellen wenn schon eingeloggt
+  if (localStorage.getItem('arefAdminSession') === '1') {
+    document.getElementById('adminLockArea').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    if (document.getElementById('nbToggle'))
+      document.getElementById('nbToggle').checked = isNachbestellungAktiv();
+  }
+}
+
+async function loadAdminWaitlist() {
+  const box  = document.getElementById('adminWaitlistBox');
+  const body = document.getElementById('adminWaitlistBody');
+  box.classList.toggle('show');
+  if (!box.classList.contains('show')) return;
+
+  body.innerHTML = '<div style="padding:12px;text-align:center;font-size:0.8rem;color:#888">در حال بارگذاری...</div>';
+
+  const { data, error } = await sb
+    .from('waitlist')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(100);
+
+  if (error || !data?.length) {
+    // Fallback: localStorage
+    const local = JSON.parse(localStorage.getItem('arefWaitlist') || '[]');
+    if (!local.length) {
+      body.innerHTML = '<div style="padding:12px;text-align:center;font-size:0.8rem;color:#888">هیچ ورودی‌ای یافت نشد</div>';
+      return;
+    }
+    renderWaitlistRows(local, body);
+    return;
+  }
+  renderWaitlistRows(data, body);
+}
+
+function renderWaitlistRows(data, body) {
+  body.innerHTML = data.map(r => `
+    <div class="awl-row">
+      <span>${escapeHTML(r.customer_name || '—')}</span>
+      <span style="word-break:break-all">${escapeHTML(r.contact || '—')}</span>
+      <span style="font-size:0.68rem">${escapeHTML(r.product_name || '—')}</span>
+      <span style="font-size:0.68rem">${r.created_at ? new Date(r.created_at).toLocaleDateString('fa-IR') : '—'}</span>
+    </div>`).join('');
+}
+
+function exportWaitlistCSV() {
+  const local = JSON.parse(localStorage.getItem('arefWaitlist') || '[]');
+  if (!local.length) { showToast('⚠️ لیست خالی است'); return; }
+  const header = 'نام,تماس,محصول,تاریخ\n';
+  const rows   = local.map(r =>
+    `"${r.customer_name||''}","${r.contact||''}","${r.product_name||''}","${r.created_at||''}"`
+  ).join('\n');
+  const blob = new Blob(['﻿' + header + rows], { type: 'text/csv;charset=utf-8' });
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = 'nachbestellung-waitlist.csv';
+  a.click();
+}
+
+async function submitNachbestellung() {
+  const name    = document.getElementById('nbName').value.trim();
+  const contact = document.getElementById('nbContact').value.trim();
+  if (!name)    { showToast('⚠️ لطفاً نام وارد کنید'); return; }
+  if (!contact) { showToast('⚠️ ایمیل یا تلفن وارد کنید'); return; }
+  if (!selectedProduct) return;
+
+  const btn = document.getElementById('nbSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ در حال ثبت...';
+
+  const entry = {
+    product_id:    selectedProduct.id,
+    product_name:  selectedProduct.name,
+    customer_name: name,
+    contact:       contact,
+  };
+
+  // Try Supabase first, fallback to localStorage
+  const { error } = await sb.from('waitlist').insert([entry]);
+  if (error) {
+    const saved = JSON.parse(localStorage.getItem('arefWaitlist') || '[]');
+    saved.push({ ...entry, created_at: new Date().toISOString() });
+    localStorage.setItem('arefWaitlist', JSON.stringify(saved));
+  }
+
+  document.getElementById('nbForm').style.display    = 'none';
+  document.getElementById('nbSuccess').style.display = 'block';
+  btn.disabled = false;
+}
+
+// ===== 360° VIEWER =====
+let drag360 = { active: false, startX: 0, currentAngle: 180 };
+
+function open360() {
+  const img = document.getElementById('detailImg');
+  if (!img || !img.src) return;
+  document.getElementById('view360Img').src = img.src;
+  drag360.currentAngle = 180;
+  update360View(180);
+  document.getElementById('view360Hint').style.opacity = '1';
+  document.getElementById('view360Overlay').classList.add('show');
+}
+
+function close360() {
+  document.getElementById('view360Overlay').classList.remove('show');
+}
+
+function init360Events() {
+  const stage = document.getElementById('view360Stage');
+  if (!stage) return;
+
+  // Mouse
+  stage.addEventListener('mousedown', e => {
+    drag360.active = true;
+    drag360.startX = e.clientX;
+    stage.style.cursor = 'grabbing';
+  });
+  window.addEventListener('mousemove', e => {
+    if (!drag360.active) return;
+    const dx = e.clientX - drag360.startX;
+    drag360.startX = e.clientX;
+    drag360.currentAngle = (drag360.currentAngle + dx * 0.6 + 360) % 360;
+    update360View(drag360.currentAngle);
+    document.getElementById('view360Hint').style.opacity = '0';
+  });
+  window.addEventListener('mouseup', () => {
+    drag360.active = false;
+    stage.style.cursor = 'grab';
+  });
+
+  // Touch
+  stage.addEventListener('touchstart', e => {
+    drag360.active = true;
+    drag360.startX = e.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener('touchmove', e => {
+    if (!drag360.active) return;
+    const dx = e.touches[0].clientX - drag360.startX;
+    drag360.startX = e.touches[0].clientX;
+    drag360.currentAngle = (drag360.currentAngle + dx * 0.6 + 360) % 360;
+    update360View(drag360.currentAngle);
+    document.getElementById('view360Hint').style.opacity = '0';
+  }, { passive: true });
+  stage.addEventListener('touchend', () => { drag360.active = false; });
+}
+
+function update360View(angle) {
+  const img = document.getElementById('view360Img');
+  const light = document.getElementById('view360Light');
+  const bar = document.getElementById('view360Bar');
+  const lbl = document.getElementById('view360AngleLbl');
+
+  // perspective rotation: compress at sides, mirror at 180°
+  const norm = (angle % 180) - 90; // -90 → 90
+  img.style.transform = `perspective(900px) rotateY(${norm}deg)`;
+
+  // lighting: simulated light direction from left
+  const t = (angle % 360) / 360;
+  const lightAlpha = Math.abs(Math.sin(t * Math.PI * 2)) * 0.35;
+  const lightDir = t < 0.5 ? 'to right' : 'to left';
+  light.style.background = `linear-gradient(${lightDir}, rgba(0,0,0,${lightAlpha}), transparent 70%)`;
+
+  // bar and label
+  bar.style.width = ((angle / 360) * 100) + '%';
+  const displayAngle = Math.round(angle);
+  lbl.textContent = displayAngle + '°';
+}
+
+// ===== SMART SIZE PREDICTOR =====
+const sizeMap = [
+  { eu: 36, min: 22.0, max: 23.0 },
+  { eu: 37, min: 23.0, max: 23.8 },
+  { eu: 38, min: 23.8, max: 24.5 },
+  { eu: 39, min: 24.5, max: 25.2 },
+  { eu: 40, min: 25.2, max: 25.8 },
+  { eu: 41, min: 25.8, max: 26.5 },
+  { eu: 42, min: 26.5, max: 27.2 },
+  { eu: 43, min: 27.2, max: 27.8 },
+  { eu: 44, min: 27.8, max: 28.5 },
+  { eu: 45, min: 28.5, max: 30.0 },
+];
+
+function doSizePredict() {
+  const val = parseFloat(document.getElementById('footLengthInput').value);
+  const resultBox = document.getElementById('predictorResult');
+  const sizeNum = document.getElementById('predictorSizeNum');
+  const availEl = document.getElementById('predictorAvail');
+
+  if (!val || val < 21 || val > 32) {
+    showToast('لطفاً طول پا را بین ۲۱ تا ۳۲ سانتی‌متر وارد کنید');
+    return;
+  }
+
+  const match = sizeMap.find(s => val >= s.min && val < s.max) || sizeMap[sizeMap.length - 1];
+  sizeNum.textContent = match.eu;
+  resultBox.style.display = 'block';
+
+  // highlight matching row in the table
+  const rows = document.querySelectorAll('.sg-table tbody tr');
+  rows.forEach(r => r.style.background = '');
+  const rowIdx = sizeMap.indexOf(match);
+  if (rows[rowIdx]) rows[rowIdx].style.background = '#bbdefb';
+
+  // check availability in current product
+  if (selectedProduct && selectedProduct.sizes) {
+    const avail = selectedProduct.sizes.includes(match.eu);
+    availEl.className = 'predictor-avail ' + (avail ? 'yes' : 'no');
+    availEl.textContent = avail
+      ? '✅ این سایز در محصول انتخابی موجود است'
+      : '❌ این سایز در محصول انتخابی موجود نیست';
+  } else {
+    availEl.className = 'predictor-avail';
+    availEl.textContent = 'برای بررسی موجودی، محصولی را انتخاب کنید';
+  }
+}
+
+// ===== AR TRY-ON =====
+let arStream = null;
+let arOverlaySize = 200;
+let arOverlayBottom = 110;
+
+function openAR() {
+  if (!selectedProduct) return;
+  const arImg = document.getElementById('arShoeImg');
+  const detailImg = document.getElementById('detailImg');
+  arImg.src = detailImg ? detailImg.src : '';
+  arOverlaySize = 200;
+  arOverlayBottom = 110;
+  applyAROverlay();
+
+  const modal = document.getElementById('arModal');
+  modal.style.display = 'flex';
+  modal.style.flexDirection = 'column';
+  requestCamera();
+}
+
+function closeAR() {
+  if (arStream) {
+    arStream.getTracks().forEach(t => t.stop());
+    arStream = null;
+  }
+  document.getElementById('arVideo').srcObject = null;
+  document.getElementById('arModal').style.display = 'none';
+}
+
+function requestCamera() {
+  const noCam = document.getElementById('arNoCam');
+  noCam.style.display = 'none';
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+    .then(stream => {
+      arStream = stream;
+      const video = document.getElementById('arVideo');
+      video.srcObject = stream;
+      video.play();
+    })
+    .catch(() => {
+      noCam.style.display = 'flex';
+      noCam.style.flexDirection = 'column';
+      noCam.style.alignItems = 'center';
+      noCam.style.justifyContent = 'center';
+    });
+}
+
+function adjustAR(action) {
+  if (action === 'bigger')  arOverlaySize = Math.min(arOverlaySize + 20, 400);
+  if (action === 'smaller') arOverlaySize = Math.max(arOverlaySize - 20, 60);
+  if (action === 'up')      arOverlayBottom = Math.min(arOverlayBottom + 20, 500);
+  if (action === 'down')    arOverlayBottom = Math.max(arOverlayBottom - 20, 10);
+  applyAROverlay();
+}
+
+function applyAROverlay() {
+  const wrap = document.getElementById('arShoeWrap');
+  const img  = document.getElementById('arShoeImg');
+  if (!wrap || !img) return;
+  wrap.style.position = 'absolute';
+  wrap.style.bottom = arOverlayBottom + 'px';
+  wrap.style.left = '50%';
+  wrap.style.transform = 'translateX(-50%)';
+  img.style.width = arOverlaySize + 'px';
+}
+
+function captureAR() {
+  const video = document.getElementById('arVideo');
+  const shoeImg = document.getElementById('arShoeImg');
+  if (!video.srcObject) { showToast('دوربین فعال نیست'); return; }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+  // draw shoe overlay centered at bottom
+  const shoeW = arOverlaySize;
+  const shoeH = shoeW * (shoeImg.naturalHeight / (shoeImg.naturalWidth || 1));
+  const shoeX = (canvas.width - shoeW) / 2;
+  const shoeY = canvas.height - arOverlayBottom - shoeH;
+  ctx.globalAlpha = 0.92;
+  ctx.drawImage(shoeImg, shoeX, shoeY, shoeW, shoeH);
+  ctx.globalAlpha = 1;
+
+  const link = document.createElement('a');
+  link.download = 'aref-shoes-ar.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('📸 عکس ذخیره شد!');
+}
+
+// ===== INIT =====
+window.onload = async ()=>{
+  handleZarinpalCallback();
+  updateCartBadge();
+  init360Events();
+  initAdminPanel();
+  await loadProductsFromDB();
+};
+</script>
+</body>
+</html>
